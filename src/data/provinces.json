@@ -1,0 +1,262 @@
+[
+  {
+    "id": "ilocos-norte",
+    "name": "Ilocos Norte",
+    "region": "Ilocos Region",
+    "island": "Luzon",
+    "clues": [
+      "Rows of wind turbines line the coast of its town of Bangui",
+      "Paoay Church, a UNESCO-listed 'earthquake baroque' church, stands here",
+      "Its capital is Laoag City"
+    ],
+    "fact": "Paoay Church's massive side buttresses were built to help it survive earthquakes.",
+    "tile": { "col": 3, "row": 0 }
+  },
+  {
+    "id": "ilocos-sur",
+    "name": "Ilocos Sur",
+    "region": "Ilocos Region",
+    "island": "Luzon",
+    "clues": [
+      "Known for its orange-crusted empanada and garlicky longganisa",
+      "Kalesas roll down the cobblestones of Calle Crisologo",
+      "Its capital, Vigan, is a UNESCO World Heritage City"
+    ],
+    "fact": "Vigan was named one of the New7Wonders Cities in 2015.",
+    "tile": { "col": 3, "row": 1 }
+  },
+  {
+    "id": "ifugao",
+    "name": "Ifugao",
+    "region": "Cordillera Administrative Region",
+    "island": "Luzon",
+    "clues": [
+      "Its Hudhud chants are recognized by UNESCO as intangible heritage",
+      "Its capital is Lagawe",
+      "Home of the Banaue Rice Terraces"
+    ],
+    "fact": "The Ifugao rice terraces were carved into the mountains by hand, without machines.",
+    "tile": { "col": 5, "row": 2 }
+  },
+  {
+    "id": "benguet",
+    "name": "Benguet",
+    "region": "Cordillera Administrative Region",
+    "island": "Luzon",
+    "clues": [
+      "Visitors pick strawberries at farms in La Trinidad",
+      "Mt. Pulag, the highest peak in Luzon, rises here",
+      "Baguio, the 'Summer Capital of the Philippines', sits in its mountains"
+    ],
+    "fact": "Baguio's Panagbenga Flower Festival fills the city with floats every February.",
+    "tile": { "col": 4, "row": 3 }
+  },
+  {
+    "id": "pampanga",
+    "name": "Pampanga",
+    "region": "Central Luzon",
+    "island": "Luzon",
+    "clues": [
+      "Mt. Arayat rises alone from its flat rice plains",
+      "Its capital hosts a Giant Lantern Festival every December",
+      "Called the 'Culinary Capital of the Philippines', birthplace of sisig"
+    ],
+    "fact": "Lahar from the 1991 Mt. Pinatubo eruption buried much of the town of Bacolor.",
+    "tile": { "col": 4, "row": 5 }
+  },
+  {
+    "id": "bulacan",
+    "name": "Bulacan",
+    "region": "Central Luzon",
+    "island": "Luzon",
+    "clues": [
+      "Pastillas de leche from San Miguel are a favorite pasalubong",
+      "Revolutionaries once hid in the caves of Biak-na-Bato here",
+      "The First Philippine Republic was inaugurated at Barasoain Church"
+    ],
+    "fact": "The Malolos Constitution of 1899 was the first republican constitution in Asia.",
+    "tile": { "col": 5, "row": 5 }
+  },
+  {
+    "id": "laguna",
+    "name": "Laguna",
+    "region": "CALABARZON",
+    "island": "Luzon",
+    "clues": [
+      "Los Baños is famous for its buko pie",
+      "Boatmen shoot the rapids on the way to Pagsanjan Falls",
+      "José Rizal was born here, in the town of Calamba"
+    ],
+    "fact": "Laguna de Bay, which the province is named after, is the largest lake in the Philippines.",
+    "tile": { "col": 5, "row": 7 }
+  },
+  {
+    "id": "batangas",
+    "name": "Batangas",
+    "region": "CALABARZON",
+    "island": "Luzon",
+    "clues": [
+      "Strong kapeng barako coffee is its pride",
+      "Its town of Taal is known for balisong (butterfly) knives",
+      "Taal Volcano sits inside a lake here"
+    ],
+    "fact": "Taal Volcano Island has its own crater lake, so it is a lake within an island within a lake.",
+    "tile": { "col": 4, "row": 8 }
+  },
+  {
+    "id": "quezon",
+    "name": "Quezon",
+    "region": "CALABARZON",
+    "island": "Luzon",
+    "clues": [
+      "Known for colorful kiping decorations every May",
+      "Famous for lambanog and pancit habhab",
+      "Its capital is Lucena City"
+    ],
+    "fact": "The Pahiyas Festival in Lucban honors San Isidro Labrador.",
+    "tile": { "col": 6, "row": 7 }
+  },
+  {
+    "id": "albay",
+    "name": "Albay",
+    "region": "Bicol Region",
+    "island": "Luzon",
+    "clues": [
+      "Its capital is Legazpi City",
+      "The bell tower of the Cagsawa Ruins still stands here",
+      "Home of Mayon Volcano, famous for its near-perfect cone"
+    ],
+    "fact": "The Cagsawa church was buried by Mayon's eruption in 1814; only the bell tower remains.",
+    "tile": { "col": 9, "row": 9 }
+  },
+  {
+    "id": "palawan",
+    "name": "Palawan",
+    "region": "MIMAROPA",
+    "island": "Luzon",
+    "clues": [
+      "The Tubbataha Reefs belong to this province",
+      "Divers and island-hoppers flock to El Nido and Coron",
+      "Home of the Puerto Princesa Underground River"
+    ],
+    "fact": "The Puerto Princesa Underground River was named one of the New7Wonders of Nature.",
+    "tile": { "col": 1, "row": 11 }
+  },
+  {
+    "id": "aklan",
+    "name": "Aklan",
+    "region": "Western Visayas",
+    "island": "Visayas",
+    "clues": [
+      "Weavers here make delicate piña fabric from pineapple leaves",
+      "Its capital, Kalibo, hosts the Ati-Atihan, 'mother of all festivals'",
+      "Boracay's White Beach is part of this province"
+    ],
+    "fact": "Boracay was closed to tourists for six months in 2018 so it could be rehabilitated.",
+    "tile": { "col": 5, "row": 11 }
+  },
+  {
+    "id": "iloilo",
+    "name": "Iloilo",
+    "region": "Western Visayas",
+    "island": "Visayas",
+    "clues": [
+      "Miagao Church, a UNESCO site, has a carved coconut tree on its facade",
+      "La Paz batchoy noodle soup was born here",
+      "Its capital city hosts the Dinagyang Festival every January"
+    ],
+    "fact": "Dinagyang is held in honor of the Santo Niño.",
+    "tile": { "col": 5, "row": 12 }
+  },
+  {
+    "id": "guimaras",
+    "name": "Guimaras",
+    "region": "Western Visayas",
+    "island": "Visayas",
+    "clues": [
+      "Trappist monks here sell mango jams and preserves",
+      "It celebrates the Manggahan Festival every May",
+      "Small island province across the strait from Iloilo City, famous for sweet mangoes"
+    ],
+    "fact": "Guimaras strictly controls mangoes brought in from elsewhere to keep its orchards pest-free.",
+    "tile": { "col": 6, "row": 13 }
+  },
+  {
+    "id": "negros-occidental",
+    "name": "Negros Occidental",
+    "region": "Western Visayas",
+    "island": "Visayas",
+    "clues": [
+      "The Ruins, the shell of an old mansion in Talisay, glow at sunset",
+      "Known as the 'Sugarbowl of the Philippines'",
+      "Its capital, Bacolod, holds the smiling-mask MassKara Festival"
+    ],
+    "fact": "MassKara began in 1980 to lift people's spirits during a time of crisis.",
+    "tile": { "col": 6, "row": 14 }
+  },
+  {
+    "id": "cebu",
+    "name": "Cebu",
+    "region": "Central Visayas",
+    "island": "Visayas",
+    "clues": [
+      "Dried mangoes are its best-known pasalubong",
+      "Magellan's Cross stands in its capital city",
+      "Home of the Sinulog Festival"
+    ],
+    "fact": "Sinulog's dance steps are said to follow the current (sulog) of a river.",
+    "tile": { "col": 8, "row": 13 }
+  },
+  {
+    "id": "bohol",
+    "name": "Bohol",
+    "region": "Central Visayas",
+    "island": "Visayas",
+    "clues": [
+      "Known for its peanut kisses and calamay",
+      "Home of a sanctuary for the tarsier, one of the world's smallest primates",
+      "More than a thousand Chocolate Hills dot its interior"
+    ],
+    "fact": "The Chocolate Hills get their name because their grass turns brown in the dry season.",
+    "tile": { "col": 9, "row": 14 }
+  },
+  {
+    "id": "camiguin",
+    "name": "Camiguin",
+    "region": "Northern Mindanao",
+    "island": "Mindanao",
+    "clues": [
+      "This island is said to have more volcanoes than towns",
+      "It holds a Lanzones Festival every October",
+      "Home of the Sunken Cemetery and the sandbar called White Island"
+    ],
+    "fact": "Camiguin is often called the 'Island Born of Fire' because of its volcanoes.",
+    "tile": { "col": 10, "row": 16 }
+  },
+  {
+    "id": "surigao-del-norte",
+    "name": "Surigao del Norte",
+    "region": "Caraga",
+    "island": "Mindanao",
+    "clues": [
+      "Sohoton Cove has a lagoon of stingless jellyfish",
+      "Its capital is Surigao City",
+      "Surfers come for Cloud 9 on the island of Siargao"
+    ],
+    "fact": "Siargao is often called the 'Surfing Capital of the Philippines'.",
+    "tile": { "col": 12, "row": 15 }
+  },
+  {
+    "id": "davao-del-sur",
+    "name": "Davao del Sur",
+    "region": "Davao Region",
+    "island": "Mindanao",
+    "clues": [
+      "Mt. Apo, the highest peak in the Philippines, rises on its border",
+      "A center for the endangered Philippine Eagle is found here",
+      "Davao City's Kadayawan Festival celebrates the harvest every August"
+    ],
+    "fact": "The Philippine Eagle, found in Mindanao's forests, is the national bird of the Philippines.",
+    "tile": { "col": 11, "row": 19 }
+  }
+]

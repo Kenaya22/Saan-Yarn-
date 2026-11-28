@@ -1,0 +1,38 @@
+/* Saan ’Yarn? design tokens — "Tropical Glass".
+   Every color, radius, shadow and font in the app comes from here. */
+:root {
+  --bg: #06292e;
+  --bg-2: #0b3d44;
+  --primary: #14b8a6;
+  --primary-2: #0d9488;
+  --accent: #ff7a59;
+  --gold: #ffc857;
+  --success: #34d399;
+  --danger: #f43f5e;
+  --text: #f0fdfa;
+  --muted: #8bb8b6;
+  --ink: #06292e; /* dark text on bright fills (gold badge, teal button) */
+
+  --glass: rgba(255, 255, 255, 0.08);
+  --glass-strong: rgba(255, 255, 255, 0.14);
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --scrim: rgba(3, 20, 23, 0.72);
+  --wave-1: rgba(20, 184, 166, 0.22);
+  --wave-2: rgba(255, 122, 89, 0.14);
+  --wave-3: rgba(255, 200, 87, 0.08);
+  --success-soft: rgba(52, 211, 153, 0.2);
+  --danger-soft: rgba(244, 63, 94, 0.2);
+
+  --radius-card: 20px;
+  --radius-button: 16px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.25);
+  --glow-primary: 0 8px 28px rgba(20, 184, 166, 0.45);
+  --glow-primary-pressed: 0 3px 14px rgba(20, 184, 166, 0.55);
+
+  --blur-glass: 16px;
+
+  --font-display: 'Poppins', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
