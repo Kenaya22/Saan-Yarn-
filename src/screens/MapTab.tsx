@@ -70,7 +70,11 @@ export function MapTab() {
                 </div>
               </div>
               <p className="leading-relaxed">{open.fact}</p>
-              <button type="button" autoFocus className="mt-2 h-11 rounded-button bg-glass-strong font-semibold cursor-pointer">
+              <button
+                type="button"
+                autoFocus
+                className="mt-2 h-11 rounded-button bg-glass-strong font-semibold cursor-pointer"
+              >
                 Close
               </button>
             </GlassCard>

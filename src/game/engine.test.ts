@@ -4,9 +4,9 @@ import { mulberry32 } from './rng';
 import { PROVINCES } from './provinces';
 
 describe('province data', () => {
-  it('has 20 provinces with unique ids, 3 clues and a fact each', () => {
-    expect(PROVINCES).toHaveLength(20);
-    expect(new Set(PROVINCES.map((p) => p.id)).size).toBe(20);
+  it('has 82 provinces with unique ids, 3 clues and a fact each', () => {
+    expect(PROVINCES).toHaveLength(82);
+    expect(new Set(PROVINCES.map((p) => p.id)).size).toBe(82);
     for (const p of PROVINCES) {
       expect(p.clues).toHaveLength(3);
       expect(p.fact.length).toBeGreaterThan(10);

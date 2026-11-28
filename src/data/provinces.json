@@ -1,42 +1,37 @@
 [
   {
-    "id": "ilocos-norte",
-    "name": "Ilocos Norte",
-    "region": "Ilocos Region",
-    "island": "Luzon",
-    "clues": [
-      "Rows of wind turbines line the coast of its town of Bangui",
-      "Paoay Church, a UNESCO-listed 'earthquake baroque' church, stands here",
-      "Its capital is Laoag City"
-    ],
-    "fact": "Paoay Church's massive side buttresses were built to help it survive earthquakes.",
-    "tile": { "col": 3, "row": 0 }
-  },
-  {
-    "id": "ilocos-sur",
-    "name": "Ilocos Sur",
-    "region": "Ilocos Region",
-    "island": "Luzon",
-    "clues": [
-      "Known for its orange-crusted empanada and garlicky longganisa",
-      "Kalesas roll down the cobblestones of Calle Crisologo",
-      "Its capital, Vigan, is a UNESCO World Heritage City"
-    ],
-    "fact": "Vigan was named one of the New7Wonders Cities in 2015.",
-    "tile": { "col": 3, "row": 1 }
-  },
-  {
-    "id": "ifugao",
-    "name": "Ifugao",
+    "id": "abra",
+    "name": "Abra",
     "region": "Cordillera Administrative Region",
     "island": "Luzon",
     "clues": [
-      "Its Hudhud chants are recognized by UNESCO as intangible heritage",
-      "Its capital is Lagawe",
-      "Home of the Banaue Rice Terraces"
+      "Tingguian (Itneg) communities live in its upland villages",
+      "A landlocked province between Ilocos Sur and the Cordillera peaks",
+      "Its capital is Bangued"
     ],
-    "fact": "The Ifugao rice terraces were carved into the mountains by hand, without machines.",
-    "tile": { "col": 5, "row": 2 }
+    "fact": "Abra is a landlocked province tucked between the Ilocos coast and the Cordillera mountains.",
+    "aliases": [],
+    "tile": {
+      "col": 4,
+      "row": 6
+    }
+  },
+  {
+    "id": "apayao",
+    "name": "Apayao",
+    "region": "Cordillera Administrative Region",
+    "island": "Luzon",
+    "clues": [
+      "The Isnag people call its river valleys home",
+      "Its old-growth forests make it one of Luzon's greenest provinces",
+      "Northernmost province of the Cordillera; its capital is Kabugao"
+    ],
+    "fact": "Apayao became its own province in 1995, when the old Kalinga-Apayao was split in two.",
+    "aliases": [],
+    "tile": {
+      "col": 4,
+      "row": 5
+    }
   },
   {
     "id": "benguet",
@@ -49,20 +44,254 @@
       "Baguio, the 'Summer Capital of the Philippines', sits in its mountains"
     ],
     "fact": "Baguio's Panagbenga Flower Festival fills the city with floats every February.",
-    "tile": { "col": 4, "row": 3 }
+    "aliases": [],
+    "tile": {
+      "col": 3,
+      "row": 9
+    }
   },
   {
-    "id": "pampanga",
-    "name": "Pampanga",
+    "id": "ifugao",
+    "name": "Ifugao",
+    "region": "Cordillera Administrative Region",
+    "island": "Luzon",
+    "clues": [
+      "Its Hudhud chants are recognized by UNESCO as intangible heritage",
+      "Its capital is Lagawe",
+      "Home of the Banaue Rice Terraces"
+    ],
+    "fact": "The Ifugao rice terraces were carved into the mountains by hand, without machines.",
+    "aliases": [],
+    "tile": {
+      "col": 4,
+      "row": 8
+    }
+  },
+  {
+    "id": "kalinga",
+    "name": "Kalinga",
+    "region": "Cordillera Administrative Region",
+    "island": "Luzon",
+    "clues": [
+      "The Chico River winds through its mountains",
+      "Its capital is Tabuk City",
+      "Apo Whang-Od tattoos visitors by hand in the village of Buscalan"
+    ],
+    "fact": "Whang-Od, a mambabatok (traditional tattoo artist), appeared on the cover of Vogue Philippines in 2023.",
+    "aliases": [],
+    "tile": {
+      "col": 5,
+      "row": 6
+    }
+  },
+  {
+    "id": "mountain-province",
+    "name": "Mountain Province",
+    "region": "Cordillera Administrative Region",
+    "island": "Luzon",
+    "clues": [
+      "The stone-walled rice terraces of Maligcong are here",
+      "Hanging coffins cling to the cliffs of Sagada",
+      "A province literally named after mountains; its capital is Bontoc"
+    ],
+    "fact": "Sagada's hanging coffins are a centuries-old Igorot burial tradition.",
+    "aliases": [
+      "Mt. Province",
+      "Mt Province"
+    ],
+    "tile": {
+      "col": 4,
+      "row": 7
+    }
+  },
+  {
+    "id": "ilocos-norte",
+    "name": "Ilocos Norte",
+    "region": "Ilocos Region",
+    "island": "Luzon",
+    "clues": [
+      "Rows of wind turbines line the coast of its town of Bangui",
+      "Paoay Church, a UNESCO-listed 'earthquake baroque' church, stands here",
+      "Its capital is Laoag City"
+    ],
+    "fact": "Paoay Church's massive side buttresses were built to help it survive earthquakes.",
+    "aliases": [],
+    "tile": {
+      "col": 3,
+      "row": 5
+    }
+  },
+  {
+    "id": "ilocos-sur",
+    "name": "Ilocos Sur",
+    "region": "Ilocos Region",
+    "island": "Luzon",
+    "clues": [
+      "Known for its orange-crusted empanada and garlicky longganisa",
+      "Kalesas roll down the cobblestones of Calle Crisologo",
+      "Its capital, Vigan, is a UNESCO World Heritage City"
+    ],
+    "fact": "Vigan was named one of the New7Wonders Cities in 2015.",
+    "aliases": [],
+    "tile": {
+      "col": 3,
+      "row": 7
+    }
+  },
+  {
+    "id": "la-union",
+    "name": "La Union",
+    "region": "Ilocos Region",
+    "island": "Luzon",
+    "clues": [
+      "The Ma-Cho Temple looks over the sea from its capital",
+      "Its capital is the City of San Fernando",
+      "Surfers flock to the waves of San Juan, 'Elyu' for short"
+    ],
+    "fact": "La Union was created in 1850 by uniting towns taken from neighboring provinces, hence its name.",
+    "aliases": [
+      "Elyu"
+    ],
+    "tile": {
+      "col": 3,
+      "row": 8
+    }
+  },
+  {
+    "id": "pangasinan",
+    "name": "Pangasinan",
+    "region": "Ilocos Region",
+    "island": "Luzon",
+    "clues": [
+      "Its name means 'place where salt is made'",
+      "Pilgrims crowd the Minor Basilica of Our Lady of Manaoag",
+      "Home of the Hundred Islands and Dagupan's famous bangus"
+    ],
+    "fact": "Pangasinan is one of the most populous provinces in the Philippines.",
+    "aliases": [],
+    "tile": {
+      "col": 3,
+      "row": 10
+    }
+  },
+  {
+    "id": "batanes",
+    "name": "Batanes",
+    "region": "Cagayan Valley",
+    "island": "Luzon",
+    "clues": [
+      "Ivatan farmers wear the vakul, a headgear woven from palm fiber",
+      "Thick-walled stone houses are built to survive typhoons",
+      "The northernmost province of the Philippines"
+    ],
+    "fact": "Batanes has the smallest population of any Philippine province.",
+    "aliases": [],
+    "tile": {
+      "col": 5,
+      "row": 1
+    }
+  },
+  {
+    "id": "cagayan",
+    "name": "Cagayan",
+    "region": "Cagayan Valley",
+    "island": "Luzon",
+    "clues": [
+      "Fossils from Callao Cave revealed a new human species, Homo luzonensis",
+      "Pancit batil patong is a Tuguegarao specialty",
+      "Its capital is Tuguegarao City"
+    ],
+    "fact": "Homo luzonensis was described in 2019 from fossils found in Callao Cave in Peñablanca.",
+    "aliases": [],
+    "tile": {
+      "col": 5,
+      "row": 5
+    }
+  },
+  {
+    "id": "isabela",
+    "name": "Isabela",
+    "region": "Cagayan Valley",
+    "island": "Luzon",
+    "clues": [
+      "The Northern Sierra Madre Natural Park covers much of its Pacific coast",
+      "One of the country's top corn-producing provinces",
+      "Its capital is Ilagan; Santiago and Cauayan are also its cities"
+    ],
+    "fact": "Isabela is the second-largest province in the Philippines by land area, after Palawan.",
+    "aliases": [],
+    "tile": {
+      "col": 5,
+      "row": 7
+    }
+  },
+  {
+    "id": "nueva-vizcaya",
+    "name": "Nueva Vizcaya",
+    "region": "Cagayan Valley",
+    "island": "Luzon",
+    "clues": [
+      "The Dalton Pass links it to the central plains",
+      "Its town of Kasibu is known for sweet citrus",
+      "Its capital is Bayombong"
+    ],
+    "fact": "Dalton Pass saw some of the fiercest fighting in the Philippines in 1945, near the end of WWII.",
+    "aliases": [],
+    "tile": {
+      "col": 4,
+      "row": 9
+    }
+  },
+  {
+    "id": "quirino",
+    "name": "Quirino",
+    "region": "Cagayan Valley",
+    "island": "Luzon",
+    "clues": [
+      "The Aglipay Caves draw spelunkers to its hills",
+      "Its capital is Cabarroguis",
+      "Named after Elpidio Quirino, the sixth President"
+    ],
+    "fact": "Quirino was carved out of Nueva Vizcaya and became a full province in 1971.",
+    "aliases": [],
+    "tile": {
+      "col": 5,
+      "row": 8
+    }
+  },
+  {
+    "id": "aurora",
+    "name": "Aurora",
     "region": "Central Luzon",
     "island": "Luzon",
     "clues": [
-      "Mt. Arayat rises alone from its flat rice plains",
-      "Its capital hosts a Giant Lantern Festival every December",
-      "Called the 'Culinary Capital of the Philippines', birthplace of sisig"
+      "Ditumabo 'Mother Falls' cascades through its forest",
+      "Spanish soldiers held out for 337 days in the Siege of Baler",
+      "Named after First Lady Aurora Quezon; its capital is Baler"
     ],
-    "fact": "Lahar from the 1991 Mt. Pinatubo eruption buried much of the town of Bacolor.",
-    "tile": { "col": 4, "row": 5 }
+    "fact": "The Spanish garrison at Baler kept fighting until 1899, unaware that Spain had already given up the islands.",
+    "aliases": [],
+    "tile": {
+      "col": 5,
+      "row": 9
+    }
+  },
+  {
+    "id": "bataan",
+    "name": "Bataan",
+    "region": "Central Luzon",
+    "island": "Luzon",
+    "clues": [
+      "Mt. Mariveles anchors the southern tip of its peninsula",
+      "A giant cross, the Dambana ng Kagitingan, crowns Mt. Samat",
+      "The WWII Death March began here in 1942"
+    ],
+    "fact": "Bataan fell on April 9, 1942, a date now honored as Araw ng Kagitingan (Day of Valor).",
+    "aliases": [],
+    "tile": {
+      "col": 3,
+      "row": 12
+    }
   },
   {
     "id": "bulacan",
@@ -75,20 +304,79 @@
       "The First Philippine Republic was inaugurated at Barasoain Church"
     ],
     "fact": "The Malolos Constitution of 1899 was the first republican constitution in Asia.",
-    "tile": { "col": 5, "row": 5 }
+    "aliases": [],
+    "tile": {
+      "col": 4,
+      "row": 11
+    }
   },
   {
-    "id": "laguna",
-    "name": "Laguna",
-    "region": "CALABARZON",
+    "id": "nueva-ecija",
+    "name": "Nueva Ecija",
+    "region": "Central Luzon",
     "island": "Luzon",
     "clues": [
-      "Los Baños is famous for its buko pie",
-      "Boatmen shoot the rapids on the way to Pagsanjan Falls",
-      "José Rizal was born here, in the town of Calamba"
+      "The Philippine Rice Research Institute is in its Science City of Muñoz",
+      "Its capital is Palayan City",
+      "Known as the 'Rice Granary of the Philippines'"
     ],
-    "fact": "Laguna de Bay, which the province is named after, is the largest lake in the Philippines.",
-    "tile": { "col": 5, "row": 7 }
+    "fact": "Its capital is literally named after palay, unhusked rice.",
+    "aliases": [],
+    "tile": {
+      "col": 4,
+      "row": 10
+    }
+  },
+  {
+    "id": "pampanga",
+    "name": "Pampanga",
+    "region": "Central Luzon",
+    "island": "Luzon",
+    "clues": [
+      "Mt. Arayat rises alone from its flat rice plains",
+      "Its capital hosts a Giant Lantern Festival every December",
+      "Called the 'Culinary Capital of the Philippines', birthplace of sisig"
+    ],
+    "fact": "Lahar from the 1991 Mt. Pinatubo eruption buried much of the town of Bacolor.",
+    "aliases": [],
+    "tile": {
+      "col": 3,
+      "row": 11
+    }
+  },
+  {
+    "id": "tarlac",
+    "name": "Tarlac",
+    "region": "Central Luzon",
+    "island": "Luzon",
+    "clues": [
+      "A monastery on its Mt. Resurrection keeps a relic said to be from the True Cross",
+      "The Capas National Shrine honors prisoners from the Death March",
+      "Ninoy Aquino was born in its town of Concepcion"
+    ],
+    "fact": "Tarlac is called the 'melting pot' of Central Luzon, where Kapampangan, Ilocano, Pangasinan and Tagalog are all spoken.",
+    "aliases": [],
+    "tile": {
+      "col": 2,
+      "row": 9
+    }
+  },
+  {
+    "id": "zambales",
+    "name": "Zambales",
+    "region": "Central Luzon",
+    "island": "Luzon",
+    "clues": [
+      "Agoho trees that look like pines line Anawangin Cove",
+      "Its carabao mangoes are prized as some of the sweetest anywhere",
+      "Home of the Subic Bay Freeport, beside Olongapo City"
+    ],
+    "fact": "Mt. Tapulao, also called High Peak, is the tallest mountain in the Zambales range.",
+    "aliases": [],
+    "tile": {
+      "col": 2,
+      "row": 11
+    }
   },
   {
     "id": "batangas",
@@ -101,7 +389,45 @@
       "Taal Volcano sits inside a lake here"
     ],
     "fact": "Taal Volcano Island has its own crater lake, so it is a lake within an island within a lake.",
-    "tile": { "col": 4, "row": 8 }
+    "aliases": [],
+    "tile": {
+      "col": 4,
+      "row": 13
+    }
+  },
+  {
+    "id": "cavite",
+    "name": "Cavite",
+    "region": "CALABARZON",
+    "island": "Luzon",
+    "clues": [
+      "Tagaytay's ridge, with its view of Taal Volcano, is in this province",
+      "Called the 'Historical Capital of the Philippines'",
+      "Independence was proclaimed from the Aguinaldo house in Kawit"
+    ],
+    "fact": "The Philippine flag was first officially raised in Kawit on June 12, 1898.",
+    "aliases": [],
+    "tile": {
+      "col": 4,
+      "row": 12
+    }
+  },
+  {
+    "id": "laguna",
+    "name": "Laguna",
+    "region": "CALABARZON",
+    "island": "Luzon",
+    "clues": [
+      "Los Baños is famous for its buko pie",
+      "Boatmen shoot the rapids on the way to Pagsanjan Falls",
+      "José Rizal was born here, in the town of Calamba"
+    ],
+    "fact": "Laguna de Bay, which the province is named after, is the largest lake in the Philippines.",
+    "aliases": [],
+    "tile": {
+      "col": 5,
+      "row": 11
+    }
   },
   {
     "id": "quezon",
@@ -114,20 +440,83 @@
       "Its capital is Lucena City"
     ],
     "fact": "The Pahiyas Festival in Lucban honors San Isidro Labrador.",
-    "tile": { "col": 6, "row": 7 }
+    "aliases": [],
+    "tile": {
+      "col": 5,
+      "row": 13
+    }
   },
   {
-    "id": "albay",
-    "name": "Albay",
-    "region": "Bicol Region",
+    "id": "rizal",
+    "name": "Rizal",
+    "region": "CALABARZON",
     "island": "Luzon",
     "clues": [
-      "Its capital is Legazpi City",
-      "The bell tower of the Cagsawa Ruins still stands here",
-      "Home of Mayon Volcano, famous for its near-perfect cone"
+      "Angono is called the 'Art Capital of the Philippines'",
+      "Pilgrims walk to Antipolo's cathedral every May",
+      "Named after the national hero, José Rizal"
     ],
-    "fact": "The Cagsawa church was buried by Mayon's eruption in 1814; only the bell tower remains.",
-    "tile": { "col": 9, "row": 9 }
+    "fact": "The Angono petroglyphs are among the oldest known artworks in the Philippines.",
+    "aliases": [],
+    "tile": {
+      "col": 5,
+      "row": 12
+    }
+  },
+  {
+    "id": "marinduque",
+    "name": "Marinduque",
+    "region": "MIMAROPA",
+    "island": "Luzon",
+    "clues": [
+      "This heart-shaped island sits near the geographic center of the archipelago",
+      "Its capital is Boac",
+      "Masked Moriones roam its streets during Holy Week"
+    ],
+    "fact": "Moriones wear carved masks of Roman soldiers and re-enact the story of Longinus.",
+    "aliases": [],
+    "tile": {
+      "col": 6,
+      "row": 14
+    }
+  },
+  {
+    "id": "occidental-mindoro",
+    "name": "Occidental Mindoro",
+    "region": "MIMAROPA",
+    "island": "Luzon",
+    "clues": [
+      "Its capital is Mamburao",
+      "Mts. Iglit-Baco National Park protects the tamaraw",
+      "Apo Reef, one of the world's largest coral reef systems, lies off its coast"
+    ],
+    "fact": "The tamaraw, a small wild buffalo, lives only on the island of Mindoro.",
+    "aliases": [
+      "Mindoro Occidental"
+    ],
+    "tile": {
+      "col": 4,
+      "row": 14
+    }
+  },
+  {
+    "id": "oriental-mindoro",
+    "name": "Oriental Mindoro",
+    "region": "MIMAROPA",
+    "island": "Luzon",
+    "clues": [
+      "Mangyan children still learn their ancient syllabic script here",
+      "Its capital is Calapan City",
+      "Puerto Galera's beaches are a short ferry ride from Batangas"
+    ],
+    "fact": "The Hanunuo and Buhid Mangyan scripts are declared National Cultural Treasures.",
+    "aliases": [
+      "Mindoro Oriental"
+    ],
+    "tile": {
+      "col": 5,
+      "row": 14
+    }
   },
   {
     "id": "palawan",
@@ -140,7 +529,133 @@
       "Home of the Puerto Princesa Underground River"
     ],
     "fact": "The Puerto Princesa Underground River was named one of the New7Wonders of Nature.",
-    "tile": { "col": 1, "row": 11 }
+    "aliases": [],
+    "tile": {
+      "col": 1,
+      "row": 20
+    }
+  },
+  {
+    "id": "romblon",
+    "name": "Romblon",
+    "region": "MIMAROPA",
+    "island": "Luzon",
+    "clues": [
+      "Its island of Sibuyan is nicknamed the 'Galápagos of Asia'",
+      "Its capital town shares the province's name",
+      "Known as the 'Marble Capital of the Philippines'"
+    ],
+    "fact": "Romblon's marble is carved into statues, tabletops and souvenirs sold across the country.",
+    "aliases": [],
+    "tile": {
+      "col": 6,
+      "row": 15
+    }
+  },
+  {
+    "id": "albay",
+    "name": "Albay",
+    "region": "Bicol Region",
+    "island": "Luzon",
+    "clues": [
+      "Its capital is Legazpi City",
+      "The bell tower of the Cagsawa Ruins still stands here",
+      "Home of Mayon Volcano, famous for its near-perfect cone"
+    ],
+    "fact": "The Cagsawa church was buried by Mayon's eruption in 1814; only the bell tower remains.",
+    "aliases": [],
+    "tile": {
+      "col": 8,
+      "row": 14
+    }
+  },
+  {
+    "id": "camarines-norte",
+    "name": "Camarines Norte",
+    "region": "Bicol Region",
+    "island": "Luzon",
+    "clues": [
+      "Its sweet Formosa pineapples are a pasalubong favorite",
+      "The white sand Calaguas Islands are part of it",
+      "Its capital is Daet"
+    ],
+    "fact": "Daet is home to the first monument ever built in honor of José Rizal, finished in 1898.",
+    "aliases": [],
+    "tile": {
+      "col": 7,
+      "row": 12
+    }
+  },
+  {
+    "id": "camarines-sur",
+    "name": "Camarines Sur",
+    "region": "Bicol Region",
+    "island": "Luzon",
+    "clues": [
+      "Lake Buhi is home to the sinarapan, one of the world's tiniest fish",
+      "The islands of Caramoan have hosted many TV survival shows",
+      "Naga City celebrates the Peñafrancia Festival every September"
+    ],
+    "fact": "Camarines Sur is the largest province in the Bicol Region by area.",
+    "aliases": [
+      "CamSur",
+      "Cam Sur"
+    ],
+    "tile": {
+      "col": 7,
+      "row": 13
+    }
+  },
+  {
+    "id": "catanduanes",
+    "name": "Catanduanes",
+    "region": "Bicol Region",
+    "island": "Luzon",
+    "clues": [
+      "Puraran Beach has a surf break nicknamed 'Majestic'",
+      "Its capital is Virac",
+      "Called the 'Land of the Howling Winds' for its typhoons"
+    ],
+    "fact": "Catanduanes is one of the country's top producers of abacá fiber.",
+    "aliases": [],
+    "tile": {
+      "col": 9,
+      "row": 13
+    }
+  },
+  {
+    "id": "masbate",
+    "name": "Masbate",
+    "region": "Bicol Region",
+    "island": "Luzon",
+    "clues": [
+      "Its capital city shares the province's name",
+      "This island province in Bicol is known for its cattle ranches",
+      "Hosts the Rodeo Masbateño, the 'Rodeo Capital of the Philippines'"
+    ],
+    "fact": "Masbate's rodeo features events like lassoing and carabao riding.",
+    "aliases": [],
+    "tile": {
+      "col": 8,
+      "row": 16
+    }
+  },
+  {
+    "id": "sorsogon",
+    "name": "Sorsogon",
+    "region": "Bicol Region",
+    "island": "Luzon",
+    "clues": [
+      "Bulusan Volcano and its crater lake are here",
+      "Its capital city shares the province's name",
+      "Donsol is famous for swimming with whale sharks"
+    ],
+    "fact": "Whale sharks, called butanding, are the largest fish in the world.",
+    "aliases": [],
+    "tile": {
+      "col": 9,
+      "row": 15
+    }
   },
   {
     "id": "aklan",
@@ -153,20 +668,45 @@
       "Boracay's White Beach is part of this province"
     ],
     "fact": "Boracay was closed to tourists for six months in 2018 so it could be rehabilitated.",
-    "tile": { "col": 5, "row": 11 }
+    "aliases": [],
+    "tile": {
+      "col": 6,
+      "row": 17
+    }
   },
   {
-    "id": "iloilo",
-    "name": "Iloilo",
+    "id": "antique",
+    "name": "Antique",
     "region": "Western Visayas",
     "island": "Visayas",
     "clues": [
-      "Miagao Church, a UNESCO site, has a carved coconut tree on its facade",
-      "La Paz batchoy noodle soup was born here",
-      "Its capital city hosts the Dinagyang Festival every January"
+      "Mt. Madja-as, its highest peak, appears in old Panay legends",
+      "Its capital is San Jose de Buenavista",
+      "Its Binirayan Festival recalls the arrival of ten Bornean datus"
     ],
-    "fact": "Dinagyang is held in honor of the Santo Niño.",
-    "tile": { "col": 5, "row": 12 }
+    "fact": "It's pronounced an-TEE-keh, not like antique furniture.",
+    "aliases": [],
+    "tile": {
+      "col": 6,
+      "row": 18
+    }
+  },
+  {
+    "id": "capiz",
+    "name": "Capiz",
+    "region": "Western Visayas",
+    "island": "Visayas",
+    "clues": [
+      "Its capital, Roxas City, is the birthplace of President Manuel Roxas",
+      "Called the 'Seafood Capital of the Philippines'",
+      "Shares its name with the shells used in translucent windows and lanterns"
+    ],
+    "fact": "Capiz shells come from the windowpane oyster.",
+    "aliases": [],
+    "tile": {
+      "col": 6,
+      "row": 16
+    }
   },
   {
     "id": "guimaras",
@@ -179,12 +719,33 @@
       "Small island province across the strait from Iloilo City, famous for sweet mangoes"
     ],
     "fact": "Guimaras strictly controls mangoes brought in from elsewhere to keep its orchards pest-free.",
-    "tile": { "col": 6, "row": 13 }
+    "aliases": [],
+    "tile": {
+      "col": 6,
+      "row": 19
+    }
+  },
+  {
+    "id": "iloilo",
+    "name": "Iloilo",
+    "region": "Western Visayas",
+    "island": "Visayas",
+    "clues": [
+      "Miagao Church, a UNESCO site, has a carved coconut tree on its facade",
+      "La Paz batchoy noodle soup was born here",
+      "Its capital city hosts the Dinagyang Festival every January"
+    ],
+    "fact": "Dinagyang is held in honor of the Santo Niño.",
+    "aliases": [],
+    "tile": {
+      "col": 7,
+      "row": 18
+    }
   },
   {
     "id": "negros-occidental",
     "name": "Negros Occidental",
-    "region": "Western Visayas",
+    "region": "Negros Island Region",
     "island": "Visayas",
     "clues": [
       "The Ruins, the shell of an old mansion in Talisay, glow at sunset",
@@ -192,20 +753,49 @@
       "Its capital, Bacolod, holds the smiling-mask MassKara Festival"
     ],
     "fact": "MassKara began in 1980 to lift people's spirits during a time of crisis.",
-    "tile": { "col": 6, "row": 14 }
+    "aliases": [
+      "Negros Occ"
+    ],
+    "tile": {
+      "col": 7,
+      "row": 19
+    }
   },
   {
-    "id": "cebu",
-    "name": "Cebu",
-    "region": "Central Visayas",
+    "id": "negros-oriental",
+    "name": "Negros Oriental",
+    "region": "Negros Island Region",
     "island": "Visayas",
     "clues": [
-      "Dried mangoes are its best-known pasalubong",
-      "Magellan's Cross stands in its capital city",
-      "Home of the Sinulog Festival"
+      "The marine sanctuary of Apo Island is a model for protecting coral reefs",
+      "The Twin Lakes, Balinsasayao and Danao, sit in its highlands",
+      "Its capital, Dumaguete, is called the 'City of Gentle People'"
     ],
-    "fact": "Sinulog's dance steps are said to follow the current (sulog) of a river.",
-    "tile": { "col": 8, "row": 13 }
+    "fact": "Silliman University in Dumaguete was founded in 1901 by American missionaries.",
+    "aliases": [
+      "Negros Or"
+    ],
+    "tile": {
+      "col": 7,
+      "row": 21
+    }
+  },
+  {
+    "id": "siquijor",
+    "name": "Siquijor",
+    "region": "Negros Island Region",
+    "island": "Visayas",
+    "clues": [
+      "The turquoise pools of Cambugahay Falls are here",
+      "A centuries-old balete tree in Lazi has a spring at its roots",
+      "Island famous for tales of healers, witches and love potions"
+    ],
+    "fact": "Folk healers gather on Siquijor during Holy Week to prepare traditional herbal remedies.",
+    "aliases": [],
+    "tile": {
+      "col": 8,
+      "row": 22
+    }
   },
   {
     "id": "bohol",
@@ -218,7 +808,206 @@
       "More than a thousand Chocolate Hills dot its interior"
     ],
     "fact": "The Chocolate Hills get their name because their grass turns brown in the dry season.",
-    "tile": { "col": 9, "row": 14 }
+    "aliases": [],
+    "tile": {
+      "col": 9,
+      "row": 20
+    }
+  },
+  {
+    "id": "cebu",
+    "name": "Cebu",
+    "region": "Central Visayas",
+    "island": "Visayas",
+    "clues": [
+      "Dried mangoes are its best-known pasalubong",
+      "Magellan's Cross stands in its capital city",
+      "Home of the Sinulog Festival"
+    ],
+    "fact": "Sinulog's dance steps are said to follow the current (sulog) of a river.",
+    "aliases": [],
+    "tile": {
+      "col": 8,
+      "row": 19
+    }
+  },
+  {
+    "id": "biliran",
+    "name": "Biliran",
+    "region": "Eastern Visayas",
+    "island": "Visayas",
+    "clues": [
+      "Ulan-Ulan and Tinago are just two of its many waterfalls",
+      "Its capital is Naval",
+      "A small island province joined to Leyte by a short bridge"
+    ],
+    "fact": "Biliran was a sub-province of Leyte until it became a full province in 1992.",
+    "aliases": [],
+    "tile": {
+      "col": 9,
+      "row": 17
+    }
+  },
+  {
+    "id": "eastern-samar",
+    "name": "Eastern Samar",
+    "region": "Eastern Visayas",
+    "island": "Visayas",
+    "clues": [
+      "Calicoan Island's surf breaks face the open Pacific",
+      "Its capital is Borongan City",
+      "Magellan's fleet first landed in the Philippines at its Homonhon Island"
+    ],
+    "fact": "Magellan's expedition reached Homonhon in March 1521.",
+    "aliases": [
+      "E. Samar"
+    ],
+    "tile": {
+      "col": 11,
+      "row": 17
+    }
+  },
+  {
+    "id": "leyte",
+    "name": "Leyte",
+    "region": "Eastern Visayas",
+    "island": "Visayas",
+    "clues": [
+      "Its Pintados Festival celebrates tattooed warriors of old",
+      "Its capital is Tacloban City",
+      "MacArthur's 'I shall return' landing in 1944 is remembered at Palo"
+    ],
+    "fact": "The Battle of Leyte Gulf in 1944 is considered one of the largest naval battles in history.",
+    "aliases": [],
+    "tile": {
+      "col": 10,
+      "row": 18
+    }
+  },
+  {
+    "id": "northern-samar",
+    "name": "Northern Samar",
+    "region": "Eastern Visayas",
+    "island": "Visayas",
+    "clues": [
+      "Giant rock formations on Biri Island face the Pacific",
+      "Its capital is Catarman",
+      "The province on the northern tip of Samar island"
+    ],
+    "fact": "Biri's dramatic rock formations were carved by powerful Pacific waves.",
+    "aliases": [
+      "N. Samar"
+    ],
+    "tile": {
+      "col": 10,
+      "row": 16
+    }
+  },
+  {
+    "id": "samar",
+    "name": "Samar",
+    "region": "Eastern Visayas",
+    "island": "Visayas",
+    "clues": [
+      "Sohoton Natural Bridge spans a river in its town of Basey",
+      "Its capital is Catbalogan City",
+      "Shares its name with the country's third-largest island"
+    ],
+    "fact": "The San Juanico Bridge connects Samar to Leyte across a narrow strait.",
+    "aliases": [
+      "Western Samar"
+    ],
+    "tile": {
+      "col": 10,
+      "row": 17
+    }
+  },
+  {
+    "id": "southern-leyte",
+    "name": "Southern Leyte",
+    "region": "Eastern Visayas",
+    "island": "Visayas",
+    "clues": [
+      "Divers come to Sogod Bay to see whale sharks",
+      "Its capital is Maasin City",
+      "Limasawa island is honored as the site of the first Easter Mass in 1521"
+    ],
+    "fact": "The first Easter Mass in the Philippines was held on March 31, 1521.",
+    "aliases": [
+      "S. Leyte"
+    ],
+    "tile": {
+      "col": 11,
+      "row": 20
+    }
+  },
+  {
+    "id": "zamboanga-del-norte",
+    "name": "Zamboanga del Norte",
+    "region": "Zamboanga Peninsula",
+    "island": "Mindanao",
+    "clues": [
+      "Its capital is famous for Spanish-style bottled sardines",
+      "Its capital is Dipolog City",
+      "José Rizal spent his exile in its city of Dapitan"
+    ],
+    "fact": "During his Dapitan exile, Rizal built a school, a clinic and a water system.",
+    "aliases": [],
+    "tile": {
+      "col": 7,
+      "row": 23
+    }
+  },
+  {
+    "id": "zamboanga-del-sur",
+    "name": "Zamboanga del Sur",
+    "region": "Zamboanga Peninsula",
+    "island": "Mindanao",
+    "clues": [
+      "Tricycles in its capital lean backward to climb the steep streets",
+      "Its southern coast faces Illana Bay",
+      "Its capital is Pagadian City"
+    ],
+    "fact": "Pagadian's tilted tricycles are built that way because much of the city sits on hills.",
+    "aliases": [],
+    "tile": {
+      "col": 8,
+      "row": 24
+    }
+  },
+  {
+    "id": "zamboanga-sibugay",
+    "name": "Zamboanga Sibugay",
+    "region": "Zamboanga Peninsula",
+    "island": "Mindanao",
+    "clues": [
+      "The newest of the three Zamboanga provinces",
+      "Its capital is Ipil",
+      "Its name pairs Zamboanga with the Sibugay River"
+    ],
+    "fact": "Zamboanga Sibugay was carved out of Zamboanga del Sur in 2001.",
+    "aliases": [],
+    "tile": {
+      "col": 7,
+      "row": 24
+    }
+  },
+  {
+    "id": "bukidnon",
+    "name": "Bukidnon",
+    "region": "Northern Mindanao",
+    "island": "Mindanao",
+    "clues": [
+      "Vast pineapple plantations cover its high plateau",
+      "Its Kaamulan Festival celebrates its indigenous tribes",
+      "Its capital is Malaybalay City"
+    ],
+    "fact": "Mt. Dulang-dulang and Mt. Kitanglad, two of the country's highest peaks, are in Bukidnon.",
+    "aliases": [],
+    "tile": {
+      "col": 11,
+      "row": 24
+    }
   },
   {
     "id": "camiguin",
@@ -231,20 +1020,99 @@
       "Home of the Sunken Cemetery and the sandbar called White Island"
     ],
     "fact": "Camiguin is often called the 'Island Born of Fire' because of its volcanoes.",
-    "tile": { "col": 10, "row": 16 }
+    "aliases": [],
+    "tile": {
+      "col": 10,
+      "row": 22
+    }
   },
   {
-    "id": "surigao-del-norte",
-    "name": "Surigao del Norte",
-    "region": "Caraga",
+    "id": "lanao-del-norte",
+    "name": "Lanao del Norte",
+    "region": "Northern Mindanao",
     "island": "Mindanao",
     "clues": [
-      "Sohoton Cove has a lagoon of stingless jellyfish",
-      "Its capital is Surigao City",
-      "Surfers come for Cloud 9 on the island of Siargao"
+      "Its capital is Tubod",
+      "Maria Cristina Falls powers a big share of Mindanao's electricity",
+      "Iligan, the 'City of Majestic Waterfalls', sits on its coast"
     ],
-    "fact": "Siargao is often called the 'Surfing Capital of the Philippines'.",
-    "tile": { "col": 12, "row": 15 }
+    "fact": "Maria Cristina Falls feeds hydroelectric plants that supply much of Mindanao.",
+    "aliases": [],
+    "tile": {
+      "col": 9,
+      "row": 24
+    }
+  },
+  {
+    "id": "misamis-occidental",
+    "name": "Misamis Occidental",
+    "region": "Northern Mindanao",
+    "island": "Mindanao",
+    "clues": [
+      "Mt. Malindang Natural Park rises behind its coast",
+      "Ozamiz City guards an old Spanish stone fort called the Cotta",
+      "Its capital is Oroquieta City"
+    ],
+    "fact": "The Cotta of Ozamiz was built by the Spanish in the 1750s to guard against raids.",
+    "aliases": [],
+    "tile": {
+      "col": 8,
+      "row": 23
+    }
+  },
+  {
+    "id": "misamis-oriental",
+    "name": "Misamis Oriental",
+    "region": "Northern Mindanao",
+    "island": "Mindanao",
+    "clues": [
+      "Filipino fighters defeated American troops at Macahambus Hill in 1900",
+      "Rafters ride the whitewater of the Cagayan de Oro River",
+      "Its capital is Cagayan de Oro, the 'City of Golden Friendship'"
+    ],
+    "fact": "The Battle of Macahambus Hill was one of the few Filipino victories in the Philippine-American War.",
+    "aliases": [],
+    "tile": {
+      "col": 10,
+      "row": 23
+    }
+  },
+  {
+    "id": "davao-de-oro",
+    "name": "Davao de Oro",
+    "region": "Davao Region",
+    "island": "Mindanao",
+    "clues": [
+      "Its capital is Nabunturan",
+      "Gold-rush town Diwalwal sits on Mt. Diwata",
+      "Formerly Compostela Valley, renamed in 2019 for its gold"
+    ],
+    "fact": "The province voted to rename itself from Compostela Valley to Davao de Oro in 2019.",
+    "aliases": [
+      "Compostela Valley",
+      "ComVal"
+    ],
+    "tile": {
+      "col": 12,
+      "row": 25
+    }
+  },
+  {
+    "id": "davao-del-norte",
+    "name": "Davao del Norte",
+    "region": "Davao Region",
+    "island": "Mindanao",
+    "clues": [
+      "Its city of Tagum holds a big band-and-music festival called Musikahan",
+      "Its capital is Tagum City",
+      "The Island Garden City of Samal belongs to it"
+    ],
+    "fact": "Tagum is nicknamed the 'Palm City of the Philippines'.",
+    "aliases": [],
+    "tile": {
+      "col": 11,
+      "row": 25
+    }
   },
   {
     "id": "davao-del-sur",
@@ -257,6 +1125,303 @@
       "Davao City's Kadayawan Festival celebrates the harvest every August"
     ],
     "fact": "The Philippine Eagle, found in Mindanao's forests, is the national bird of the Philippines.",
-    "tile": { "col": 11, "row": 19 }
+    "aliases": [],
+    "tile": {
+      "col": 11,
+      "row": 26
+    }
+  },
+  {
+    "id": "davao-occidental",
+    "name": "Davao Occidental",
+    "region": "Davao Region",
+    "island": "Mindanao",
+    "clues": [
+      "The newest province in the Davao Region, created in 2013",
+      "Its capital is Malita",
+      "Its Sarangani Islands lie near the border with Indonesia"
+    ],
+    "fact": "Davao Occidental was formed in 2013 from the southern part of Davao del Sur.",
+    "aliases": [],
+    "tile": {
+      "col": 11,
+      "row": 27
+    }
+  },
+  {
+    "id": "davao-oriental",
+    "name": "Davao Oriental",
+    "region": "Davao Region",
+    "island": "Mindanao",
+    "clues": [
+      "Mt. Hamiguitan, a UNESCO site, has a forest of bonsai-sized trees",
+      "Its capital is Mati City",
+      "Pusan Point, the easternmost tip of the Philippines, is here"
+    ],
+    "fact": "Being the easternmost point, Pusan Point is among the first places in the country to see the sunrise.",
+    "aliases": [],
+    "tile": {
+      "col": 13,
+      "row": 26
+    }
+  },
+  {
+    "id": "cotabato",
+    "name": "Cotabato",
+    "region": "SOCCSKSARGEN",
+    "island": "Mindanao",
+    "clues": [
+      "Asik-Asik Falls pours straight out of a wall of greenery",
+      "Its capital is Kidapawan City",
+      "Often called 'North Cotabato', though its official name is shorter"
+    ],
+    "fact": "The province's official name is simply Cotabato, though many still call it North Cotabato.",
+    "aliases": [
+      "North Cotabato"
+    ],
+    "tile": {
+      "col": 10,
+      "row": 25
+    }
+  },
+  {
+    "id": "sarangani",
+    "name": "Sarangani",
+    "region": "SOCCSKSARGEN",
+    "island": "Mindanao",
+    "clues": [
+      "Its capital is Alabel",
+      "Boxing legend Manny Pacquiao represented it in Congress",
+      "Named after the bay it wraps around, next to General Santos City"
+    ],
+    "fact": "Sarangani Bay is known for its rich marine life, including dolphins and whale sharks.",
+    "aliases": [],
+    "tile": {
+      "col": 11,
+      "row": 28
+    }
+  },
+  {
+    "id": "south-cotabato",
+    "name": "South Cotabato",
+    "region": "SOCCSKSARGEN",
+    "island": "Mindanao",
+    "clues": [
+      "T'boli weavers at Lake Sebu make t'nalak cloth from abacá",
+      "Its capital is Koronadal City",
+      "General Santos, the 'Tuna Capital of the Philippines', is at its southern edge"
+    ],
+    "fact": "T'boli weavers say t'nalak patterns come to them in their dreams.",
+    "aliases": [],
+    "tile": {
+      "col": 10,
+      "row": 27
+    }
+  },
+  {
+    "id": "sultan-kudarat",
+    "name": "Sultan Kudarat",
+    "region": "SOCCSKSARGEN",
+    "island": "Mindanao",
+    "clues": [
+      "Its town of Kalamansig faces the Moro Gulf",
+      "Its capital is Isulan",
+      "Named after a 17th-century sultan who resisted the Spanish"
+    ],
+    "fact": "Sultan Muhammad Dipatuan Kudarat led the Maguindanao resistance against Spain in the 1600s.",
+    "aliases": [],
+    "tile": {
+      "col": 9,
+      "row": 27
+    }
+  },
+  {
+    "id": "agusan-del-norte",
+    "name": "Agusan del Norte",
+    "region": "Caraga",
+    "island": "Mindanao",
+    "clues": [
+      "Lake Mainit, said to be the country's deepest lake, lies on its border",
+      "Its capital is Cabadbaran City",
+      "Ancient balangay boats were unearthed in its city of Butuan"
+    ],
+    "fact": "Butuan's balangay boats, some over 1,000 years old, are among the oldest watercraft found in Southeast Asia.",
+    "aliases": [],
+    "tile": {
+      "col": 11,
+      "row": 22
+    }
+  },
+  {
+    "id": "agusan-del-sur",
+    "name": "Agusan del Sur",
+    "region": "Caraga",
+    "island": "Mindanao",
+    "clues": [
+      "Its capital is Prosperidad",
+      "The vast Agusan Marsh is a protected wetland of world importance",
+      "Lolong, one of the largest crocodiles ever caught, came from Bunawan"
+    ],
+    "fact": "Lolong measured about 6.17 meters and was recognized by Guinness as the largest crocodile in captivity.",
+    "aliases": [],
+    "tile": {
+      "col": 12,
+      "row": 22
+    }
+  },
+  {
+    "id": "dinagat-islands",
+    "name": "Dinagat Islands",
+    "region": "Caraga",
+    "island": "Mindanao",
+    "clues": [
+      "Its capital is San Jose",
+      "It became a province in 2006",
+      "Island province just north of Surigao, rich in nickel"
+    ],
+    "fact": "Dinagat's soil is rich in nickel and chromite, which shapes its unusual plant life.",
+    "aliases": [
+      "Dinagat"
+    ],
+    "tile": {
+      "col": 12,
+      "row": 20
+    }
+  },
+  {
+    "id": "surigao-del-norte",
+    "name": "Surigao del Norte",
+    "region": "Caraga",
+    "island": "Mindanao",
+    "clues": [
+      "Sohoton Cove has a lagoon of stingless jellyfish",
+      "Its capital is Surigao City",
+      "Surfers come for Cloud 9 on the island of Siargao"
+    ],
+    "fact": "Siargao is often called the 'Surfing Capital of the Philippines'.",
+    "aliases": [],
+    "tile": {
+      "col": 11,
+      "row": 21
+    }
+  },
+  {
+    "id": "surigao-del-sur",
+    "name": "Surigao del Sur",
+    "region": "Caraga",
+    "island": "Mindanao",
+    "clues": [
+      "Its capital is Tandag City",
+      "Tinuy-an Falls in Bislig is called the 'Niagara of the Philippines'",
+      "The impossibly blue Enchanted River flows in Hinatuan"
+    ],
+    "fact": "Tinuy-an Falls is about 95 meters wide, one of the widest waterfalls in the country.",
+    "aliases": [],
+    "tile": {
+      "col": 12,
+      "row": 23
+    }
+  },
+  {
+    "id": "basilan",
+    "name": "Basilan",
+    "region": "BARMM",
+    "island": "Mindanao",
+    "clues": [
+      "Yakan weavers here make brightly patterned cloth",
+      "Rubber plantations cover much of the island",
+      "Its capital is Isabela City; it lies just across the strait from Zamboanga City"
+    ],
+    "fact": "The Yakan people are known for their geometric weaving and colorful costumes.",
+    "aliases": [],
+    "tile": {
+      "col": 5,
+      "row": 27
+    }
+  },
+  {
+    "id": "lanao-del-sur",
+    "name": "Lanao del Sur",
+    "region": "BARMM",
+    "island": "Mindanao",
+    "clues": [
+      "Okir carvings decorate its royal torogan houses",
+      "Lake Lanao, the country's second-largest lake, is here",
+      "Its capital is the Islamic City of Marawi"
+    ],
+    "fact": "Maranao means 'people of the lake', after Lake Lanao.",
+    "aliases": [],
+    "tile": {
+      "col": 10,
+      "row": 24
+    }
+  },
+  {
+    "id": "maguindanao-del-norte",
+    "name": "Maguindanao del Norte",
+    "region": "BARMM",
+    "island": "Mindanao",
+    "clues": [
+      "Its capital is Datu Odin Sinsuat",
+      "Its coast looks out on Illana Bay",
+      "The northern half of the old Maguindanao, split in 2022"
+    ],
+    "fact": "Maguindanao was divided into del Norte and del Sur after a plebiscite in 2022.",
+    "aliases": [],
+    "tile": {
+      "col": 9,
+      "row": 25
+    }
+  },
+  {
+    "id": "maguindanao-del-sur",
+    "name": "Maguindanao del Sur",
+    "region": "BARMM",
+    "island": "Mindanao",
+    "clues": [
+      "Its capital is Buluan",
+      "Much of the Liguasan Marsh lies within it",
+      "The southern half of the old Maguindanao, split in 2022"
+    ],
+    "fact": "The Liguasan Marsh is one of the largest wetlands in Mindanao.",
+    "aliases": [],
+    "tile": {
+      "col": 10,
+      "row": 26
+    }
+  },
+  {
+    "id": "sulu",
+    "name": "Sulu",
+    "region": "Sulu (no region since 2024)",
+    "island": "Mindanao",
+    "clues": [
+      "Its Tausug name means 'people of the current'",
+      "Its capital is Jolo",
+      "Islands where the once-powerful Sultanate of Sulu ruled"
+    ],
+    "fact": "In 2024 the Supreme Court ruled that Sulu is not part of BARMM, since its voters had rejected joining.",
+    "aliases": [],
+    "tile": {
+      "col": 4,
+      "row": 28
+    }
+  },
+  {
+    "id": "tawi-tawi",
+    "name": "Tawi-Tawi",
+    "region": "BARMM",
+    "island": "Mindanao",
+    "clues": [
+      "Its capital is Bongao",
+      "The oldest mosque in the Philippines stands on its island of Simunul",
+      "The southernmost province of the Philippines"
+    ],
+    "fact": "The Sheik Karimul Makhdum Mosque in Simunul was first built in 1380.",
+    "aliases": [],
+    "tile": {
+      "col": 2,
+      "row": 29
+    }
   }
 ]

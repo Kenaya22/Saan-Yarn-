@@ -7,6 +7,8 @@ export interface Province {
   island: Island;
   clues: [string, string, string];
   fact: string;
+  /** Other accepted spellings in Hard mode (e.g. "CamSur"). */
+  aliases?: string[];
   tile: { col: number; row: number };
 }
 
@@ -25,3 +27,5 @@ export interface QuestionResult {
   clueIndex: ClueIndex;
   points: number;
 }
+
+export type Difficulty = 'easy' | 'hard';

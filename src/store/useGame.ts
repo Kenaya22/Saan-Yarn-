@@ -1,13 +1,7 @@
 import { create } from 'zustand';
-import type { ClueIndex, Question, QuestionResult } from '../game/types';
+import type { ClueIndex, Difficulty, Question, QuestionResult } from '../game/types';
 import { buildRound } from '../game/engine';
-import {
-  CLUE_MS,
-  QUESTIONS_PER_ROUND,
-  perfectBonus,
-  questionPoints,
-  secondsLeft,
-} from '../game/scoring';
+import { CLUE_MS, QUESTIONS_PER_ROUND, perfectBonus, questionPoints, secondsLeft } from '../game/scoring';
 import { PROVINCES } from '../game/provinces';
 import { useProgress } from './useProgress';
 
@@ -22,6 +16,7 @@ export interface Feedback {
 
 interface GameState {
   phase: GamePhase;
+  difficulty: Difficulty;
   paused: boolean;
   questions: Question[];
   index: number;
@@ -42,7 +37,7 @@ interface GameState {
 }
 
 interface GameActions {
-  start: (rng?: () => number) => void;
+  start: (difficulty?: Difficulty, rng?: () => number) => void;
   tick: (dtMs: number) => void;
   pick: (provinceId: string) => void;
   reveal: () => void;
@@ -53,6 +48,7 @@ interface GameActions {
 
 const idle: GameState = {
   phase: 'idle',
+  difficulty: 'easy',
   paused: false,
   questions: [],
   index: 0,
@@ -70,36 +66,34 @@ const idle: GameState = {
 };
 
 export const useGame = create<GameState & GameActions>()((set, get) => {
-  /** Ends the current question as a miss. */
-  const miss = (timedOut: boolean) => {
-    const s = get();
+  type S = GameState & GameActions;
+
+  /** State change that ends the current question as a miss. */
+  const missPatch = (s: S, timedOut: boolean): Partial<GameState> => {
     const q = s.questions[s.index];
-    set({
+    return {
       phase: 'feedback',
       streak: 0,
       feedback: { correct: false, points: 0, multiplier: 1, timedOut },
       results: [...s.results, { provinceId: q.province.id, correct: false, clueIndex: s.clueIndex, points: 0 }],
-    });
+    };
   };
 
-  /** Moves to the next clue, or misses if this was the last one. */
-  const advanceClue = (timedOut: boolean) => {
-    const s = get();
-    if (s.clueIndex < 2) set({ clueIndex: (s.clueIndex + 1) as ClueIndex, elapsedMs: 0 });
-    else miss(timedOut);
-  };
+  /** State change that shows the next clue, or misses if this was the last one. */
+  const advancePatch = (s: S, timedOut: boolean): Partial<GameState> =>
+    s.clueIndex < 2 ? { clueIndex: (s.clueIndex + 1) as ClueIndex, elapsedMs: 0 } : missPatch(s, timedOut);
 
   return {
     ...idle,
 
-    start: (rng = Math.random) =>
-      set({ ...idle, phase: 'playing', questions: buildRound(PROVINCES, rng, QUESTIONS_PER_ROUND) }),
+    start: (difficulty = get().difficulty, rng = Math.random) =>
+      set({ ...idle, difficulty, phase: 'playing', questions: buildRound(PROVINCES, rng, QUESTIONS_PER_ROUND) }),
 
     tick: (dtMs) => {
       const s = get();
       if (s.phase !== 'playing' || s.paused) return;
       const elapsedMs = s.elapsedMs + dtMs;
-      if (elapsedMs >= CLUE_MS) advanceClue(true);
+      if (elapsedMs >= CLUE_MS) set(advancePatch(s, true));
       else set({ elapsedMs });
     },
 
@@ -123,8 +117,8 @@ export const useGame = create<GameState & GameActions>()((set, get) => {
         set({
           ruledOut: [...s.ruledOut, provinceId],
           wrongPick: { id: provinceId, n: (s.wrongPick?.n ?? 0) + 1 },
+          ...advancePatch(s, false),
         });
-        advanceClue(false);
       }
     },
 
@@ -152,6 +146,7 @@ export const useGame = create<GameState & GameActions>()((set, get) => {
         const bonus = perfectBonus(correct, s.questions.length);
         const score = s.score + bonus;
         const summary = useProgress.getState().recordRound({
+          key: `classic:${s.difficulty}`,
           score,
           correct,
           answered: s.results.length,

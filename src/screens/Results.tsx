@@ -1,4 +1,6 @@
+import { useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { playFanfare, playNewBest, playStar } from '../audio/sfx';
 import { House, RotateCcw, Trophy } from 'lucide-react';
 import { useGame } from '../store/useGame';
 import { PROVINCE_BY_ID } from '../game/provinces';
@@ -13,16 +15,26 @@ import { Confetti } from '../components/Confetti';
 const HEADLINES = ['Keep exploring!', 'Not bad, lakwatsero!', 'Galing!', 'Perfect! Ikaw na!'];
 
 export function Results() {
-  const { score, results, bestCombo, bonus, summary, start, quit } = useGame();
+  const { score, results, bestCombo, bonus, summary, difficulty, start, quit } = useGame();
   const correct = results.filter((r) => r.correct).length;
   const stars = starsFor(correct);
   const accuracy = results.length ? Math.round((correct / results.length) * 100) : 0;
   const newlyLit = summary?.newlyLit ?? [];
 
+  useEffect(() => {
+    playFanfare(stars);
+    // Ding as each star pops in (matches the Stars animation delays).
+    const timers = Array.from({ length: stars }, (_, i) => setTimeout(() => playStar(i), 1000 + i * 200));
+    if (summary?.newBest) timers.push(setTimeout(playNewBest, 1800));
+    return () => timers.forEach(clearTimeout);
+  }, [stars, summary]);
+
   return (
     <div className="relative mx-auto flex min-h-dvh w-full max-w-xl flex-col items-center gap-5 px-4 py-8 text-center">
       {stars === 3 && <Confetti pieces={40} />}
-      <p className="text-sm font-bold uppercase tracking-[0.3em] text-primary">Round complete</p>
+      <p className="text-sm font-bold uppercase tracking-[0.3em] text-primary">
+        Classic · {difficulty === 'hard' ? 'Hard' : 'Easy'}
+      </p>
       <h1 className="font-display text-3xl font-extrabold">{HEADLINES[stars]}</h1>
 
       <Stars count={stars} size={48} animate />
@@ -56,7 +68,9 @@ export function Results() {
           </GlassCard>
         ))}
       </div>
-      {bonus > 0 && <p className="text-sm font-semibold text-gold">Perfect round bonus +{bonus.toLocaleString('en-US')}</p>}
+      {bonus > 0 && (
+        <p className="text-sm font-semibold text-gold">Perfect round bonus +{bonus.toLocaleString('en-US')}</p>
+      )}
 
       <GlassCard className="w-full p-4 text-left">
         <p className="mb-3 text-sm font-semibold">

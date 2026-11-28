@@ -1,4 +1,6 @@
 import { CalendarDays, Lock, Play, Timer, Map as MapIcon, Zap } from 'lucide-react';
+import type { Difficulty } from '../game/types';
+import { playTap } from '../audio/sfx';
 import { useGame } from '../store/useGame';
 import { useProgress } from '../store/useProgress';
 import { PROVINCES } from '../game/provinces';
@@ -15,7 +17,9 @@ const LOCKED = [
 
 export function Home() {
   const start = useGame((s) => s.start);
-  const { lit, best, played } = useProgress();
+  const { lit, best, played, settings, setSetting } = useProgress();
+  const difficulty = settings.difficulty;
+  const bestScore = best[`classic:${difficulty}`] ?? 0;
 
   return (
     <div className="mx-auto flex w-full max-w-xl flex-col gap-5 px-4 py-6">
@@ -28,16 +32,46 @@ export function Home() {
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="font-display text-xl font-semibold">Classic</p>
-            <p className="text-sm text-muted">10 provinces · 3 clues · 20 s per clue</p>
+            <p className="text-sm text-muted">10 of 82 provinces · 3 clues · 20 s per clue</p>
           </div>
-          {best.classic > 0 && (
+          {bestScore > 0 && (
             <div className="text-right">
               <p className="text-xs text-muted">Best</p>
-              <p className="font-display text-lg font-extrabold tabular text-gold">{best.classic.toLocaleString('en-US')}</p>
+              <p className="font-display text-lg font-extrabold tabular text-gold">
+                {bestScore.toLocaleString('en-US')}
+              </p>
             </div>
           )}
         </div>
-        <PrimaryButton className="h-16 w-full text-xl" onClick={() => start()}>
+        <div role="radiogroup" aria-label="Difficulty" className="grid grid-cols-2 gap-1 rounded-button bg-glass p-1">
+          {(
+            [
+              ['easy', 'Easy', 'Pick from 4'],
+              ['hard', 'Hard', 'Type it in'],
+            ] as [Difficulty, string, string][]
+          ).map(([id, label, hint]) => {
+            const on = difficulty === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                onClick={() => {
+                  playTap();
+                  setSetting('difficulty', id);
+                }}
+                className={`flex min-h-12 cursor-pointer flex-col items-center justify-center rounded-xl px-2 py-1.5 transition-colors ${
+                  on ? 'bg-glass-strong text-text shadow-[var(--shadow-card)]' : 'text-muted hover:text-text'
+                }`}
+              >
+                <span className="font-semibold">{label}</span>
+                <span className="text-xs text-muted">{hint}</span>
+              </button>
+            );
+          })}
+        </div>
+        <PrimaryButton className="h-16 w-full text-xl" onClick={() => start(difficulty)}>
           <Play size={24} fill="currentColor" /> {played.classic ? 'Play again' : 'Play'}
         </PrimaryButton>
       </GlassCard>

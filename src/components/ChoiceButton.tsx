@@ -29,7 +29,10 @@ export function ChoiceButton({ label, hotkey, state, shakeKey, onPick }: Props) 
     ) : state === 'correct' || state === 'answer' ? (
       <Check size={20} className="text-success" aria-label="correct" />
     ) : (
-      <kbd className="hidden md:inline-grid place-items-center w-6 h-6 rounded-md bg-glass-strong text-xs text-muted font-body" aria-hidden>
+      <kbd
+        className="hidden md:inline-grid place-items-center w-6 h-6 rounded-md bg-glass-strong text-xs text-muted font-body"
+        aria-hidden
+      >
         {hotkey}
       </kbd>
     );

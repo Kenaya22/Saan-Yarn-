@@ -36,12 +36,7 @@ function Splash() {
     >
       <div className="flex flex-col items-center gap-3">
         <Logo size="lg" animate />
-        <motion.p
-          className="text-muted"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.8 }}
-        >
+        <motion.p className="text-muted" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8 }}>
           Where’s that?
         </motion.p>
       </div>

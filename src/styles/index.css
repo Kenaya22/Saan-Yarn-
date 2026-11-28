@@ -76,11 +76,19 @@ body {
 }
 
 @keyframes waves {
-  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
-  50% { transform: translate3d(4%, -3%, 0) rotate(3deg); }
-  100% { transform: translate3d(-3%, 4%, 0) rotate(-2deg); }
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(4%, -3%, 0) rotate(3deg);
+  }
+  100% {
+    transform: translate3d(-3%, 4%, 0) rotate(-2deg);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .waves { animation: none; }
+  .waves {
+    animation: none;
+  }
 }

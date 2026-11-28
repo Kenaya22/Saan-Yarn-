@@ -2,7 +2,7 @@
 
 *“Where’s that?”* — a fast, beautiful Philippine geography guessing game. Read the clues, name the province, beat the clock.
 
-**Status: v0.1 (Phase 1).** Classic mode, Easy difficulty, 20 provinces, scoring, results, local saving.
+**Status: v0.2 (Phase 2).** All 82 provinces, Easy and Hard modes, sound effects and music, local saving.
 
 ## Play locally
 

@@ -16,7 +16,7 @@ const answer = () => g().questions[g().index].province.id;
 const wrong = () => g().questions[g().index].choices.find((c) => c !== answer() && !g().ruledOut.includes(c))!;
 
 describe('game flow', () => {
-  beforeEach(() => g().start(mulberry32(7)));
+  beforeEach(() => g().start('easy', mulberry32(7)));
 
   it('correct on clue 1 with full time scores 400', () => {
     g().pick(answer());

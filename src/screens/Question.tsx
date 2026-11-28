@@ -11,6 +11,7 @@ import { GlassCard } from '../components/GlassCard';
 import { PrimaryButton } from '../components/PrimaryButton';
 import { HexTile } from '../components/HexTile';
 import { Confetti } from '../components/Confetti';
+import { AnswerInput } from '../components/AnswerInput';
 
 function vibrate(pattern: number | number[]) {
   if (useProgress.getState().settings.haptics) navigator.vibrate?.(pattern);
@@ -59,6 +60,8 @@ export function Question() {
     const onKey = (e: KeyboardEvent) => {
       const s = useGame.getState();
       if (e.key === 'Escape') return s.setPaused(!s.paused);
+      // Don't steal keys while typing an answer (Hard mode).
+      if (e.target instanceof HTMLInputElement) return;
       if (s.phase === 'playing' && !s.paused) {
         const n = Number(e.key);
         if (n >= 1 && n <= 4) s.pick(s.questions[s.index].choices[n - 1]);
@@ -89,7 +92,10 @@ export function Question() {
       {/* Top bar */}
       <header className="flex items-center gap-3">
         <div className="text-sm text-muted">
-          Question <span className="font-semibold text-text tabular">{g.index + 1}/{g.questions.length}</span>
+          Question{' '}
+          <span className="font-semibold text-text tabular">
+            {g.index + 1}/{g.questions.length}
+          </span>
         </div>
         <div className="ml-auto flex items-center gap-2">
           {g.streak > 0 && (
@@ -123,10 +129,11 @@ export function Question() {
         <TimerRing elapsedMs={done ? 0 : g.elapsedMs} />
         <div>
           <p className="font-display text-2xl font-extrabold leading-tight sm:text-3xl">
-            Saan <span className="text-accent">’</span>yarn<span className="text-accent">?</span>
+            Saan <span className="text-accent">’</span>yarn
+            <span className="text-accent">?</span>
           </p>
           <p className="text-sm text-muted">
-            Where’s that? · Clue {g.clueIndex + 1} of 3
+            Where’s that? · Clue {g.clueIndex + 1} of 3 · {g.difficulty === 'hard' ? 'Hard' : 'Easy'}
           </p>
         </div>
       </div>
@@ -151,18 +158,30 @@ export function Question() {
       </ol>
 
       {/* Answers */}
-      <div className="mt-auto grid grid-cols-2 gap-2.5">
-        {q.choices.map((id, i) => (
-          <ChoiceButton
-            key={`${g.index}-${id}`}
-            label={PROVINCE_BY_ID[id].name}
-            hotkey={i + 1}
-            state={stateFor(id)}
-            shakeKey={g.wrongPick?.id === id ? g.wrongPick.n : 0}
-            onPick={() => g.pick(id)}
+      {g.difficulty === 'hard' ? (
+        <div className="mt-auto">
+          <AnswerInput
+            questionKey={`${g.index}`}
+            ruledOut={g.ruledOut}
+            wrongCount={g.wrongPick?.n ?? 0}
+            disabled={done || g.paused}
+            onGuess={g.pick}
           />
-        ))}
-      </div>
+        </div>
+      ) : (
+        <div className="mt-auto grid grid-cols-2 gap-2.5">
+          {q.choices.map((id, i) => (
+            <ChoiceButton
+              key={`${g.index}-${id}`}
+              label={PROVINCE_BY_ID[id].name}
+              hotkey={i + 1}
+              state={stateFor(id)}
+              shakeKey={g.wrongPick?.id === id ? g.wrongPick.n : 0}
+              onPick={() => g.pick(id)}
+            />
+          ))}
+        </div>
+      )}
 
       {!done && (
         <button
@@ -172,7 +191,13 @@ export function Question() {
           className="glass mx-auto inline-flex h-12 items-center gap-2 rounded-pill px-5 text-sm font-semibold cursor-pointer disabled:opacity-45 disabled:cursor-default"
         >
           <Eye size={18} />
-          {g.clueIndex >= 2 ? 'Last clue' : <>Reveal clue <span className="text-accent tabular">−{revealCost(g.clueIndex)}</span></>}
+          {g.clueIndex >= 2 ? (
+            'Last clue'
+          ) : (
+            <>
+              Reveal clue <span className="text-accent tabular">−{revealCost(g.clueIndex)}</span>
+            </>
+          )}
         </button>
       )}
 
@@ -193,7 +218,9 @@ export function Question() {
               <div className="flex items-center gap-3">
                 <HexTile lit={g.feedback.correct} pop={g.feedback.correct} size={52} />
                 <div className="min-w-0">
-                  <p className={`font-display text-lg font-extrabold ${g.feedback.correct ? 'text-success' : 'text-danger'}`}>
+                  <p
+                    className={`font-display text-lg font-extrabold ${g.feedback.correct ? 'text-success' : 'text-danger'}`}
+                  >
                     {g.feedback.correct ? 'Tama!' : g.feedback.timedOut ? 'Time’s up!' : 'Not quite!'}
                   </p>
                   <p className="text-sm text-muted">
