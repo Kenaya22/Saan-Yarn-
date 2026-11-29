@@ -3,7 +3,8 @@ import { setTrack } from './music';
 import { playCorrect, playReveal, playTick, playTimeout, playWrong } from './sfx';
 import { useGame } from '../store/useGame';
 import { useProgress } from '../store/useProgress';
-import { secondsLeft } from '../game/scoring';
+import { CLUE_MS } from '../game/scoring';
+import { SPEED_MS } from '../game/modes';
 
 let started = false;
 let resultsTimer: ReturnType<typeof setTimeout> | null = null;
@@ -56,13 +57,20 @@ export function initAudio() {
     if (s.phase !== prev.phase) musicFor(s.phase);
     if (s.paused !== prev.paused) engine.setDucked(s.paused);
 
+    // Speed mode answers flash instead of opening the feedback sheet.
+    if (s.flash && s.flash !== prev.flash) {
+      if (s.flash.correct) playCorrect(s.streak);
+      else playWrong();
+      return;
+    }
+
     if (s.phase === 'feedback' && prev.phase === 'playing' && s.feedback) {
       if (s.feedback.correct) playCorrect(s.streak);
       else if (s.feedback.timedOut) playTimeout();
       else playWrong();
       return;
     }
-    if (s.phase !== 'playing' || prev.phase !== 'playing' || s.index !== prev.index) {
+    if (s.phase !== 'playing' || prev.phase !== 'playing' || (s.index !== prev.index && s.mode !== 'speed')) {
       lastTickSecond = -1;
       return;
     }
@@ -74,7 +82,8 @@ export function initAudio() {
       else playReveal();
     }
 
-    const left = secondsLeft(s.elapsedMs);
+    const total = s.mode === 'speed' ? SPEED_MS : CLUE_MS;
+    const left = Math.max(0, Math.ceil((total - s.elapsedMs) / 1000));
     if (left <= 5 && left >= 1 && left !== lastTickSecond && !s.paused) {
       lastTickSecond = left;
       playTick(left);

@@ -232,13 +232,13 @@ PROVINCES = [
         "Called the 'Land of the Howling Winds' for its typhoons",
     ], "Catanduanes is one of the country's top producers of abacá fiber."),
     P("masbate", "Masbate", "V", L, 12.3, 123.6, [
-        "Its capital city shares the province's name",
+        "The islands of Ticao and Burias are part of it",
         "This island province in Bicol is known for its cattle ranches",
         "Hosts the Rodeo Masbateño, the 'Rodeo Capital of the Philippines'",
     ], "Masbate's rodeo features events like lassoing and carabao riding."),
     P("sorsogon", "Sorsogon", "V", L, 12.9, 124.0, [
         "Bulusan Volcano and its crater lake are here",
-        "Its capital city shares the province's name",
+        "Its Kasanggayahan Festival celebrates the province's founding",
         "Donsol is famous for swimming with whale sharks",
     ], "Whale sharks, called butanding, are the largest fish in the world."),
 

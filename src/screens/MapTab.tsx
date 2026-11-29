@@ -1,82 +1,110 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { HelpCircle } from 'lucide-react';
 import { useProgress } from '../store/useProgress';
 import { PROVINCES } from '../game/provinces';
-import type { Island, Province } from '../game/types';
+import { ISLAND_GROUPS } from '../game/modes';
+import type { Province } from '../game/types';
 import { GlassCard } from '../components/GlassCard';
+import { HexMap } from '../components/HexMap';
 import { HexTile } from '../components/HexTile';
 import { ProgressRing } from '../components/ProgressRing';
 
-const ISLANDS: Island[] = ['Luzon', 'Visayas', 'Mindanao'];
-
 export function MapTab() {
-  const lit = new Set(useProgress((s) => s.lit));
-  const [open, setOpen] = useState<Province | null>(null);
+  const litIds = useProgress((s) => s.lit);
+  const perProvince = useProgress((s) => s.perProvince);
+  const lit = new Set(litIds);
+  const [selected, setSelected] = useState<Province | null>(null);
+  const [focus, setFocus] = useState<string | null>(null);
+  const on = selected ? lit.has(selected.id) : false;
+  const stat = selected ? perProvince[selected.id] : undefined;
 
   return (
-    <div className="mx-auto flex w-full max-w-xl flex-col gap-5 px-4 py-6">
+    <div className="mx-auto flex w-full max-w-xl flex-col gap-4 px-4 py-6">
       <header className="flex items-center gap-4">
         <ProgressRing value={lit.size} total={PROVINCES.length} size={72} />
         <div>
           <h1 className="font-display text-2xl font-extrabold">Your map</h1>
-          <p className="text-sm text-muted">Tap a lit tile to read its fact card.</p>
+          <p className="text-sm text-muted">
+            <span className="font-semibold text-text tabular">{lit.size}</span> of {PROVINCES.length} provinces lit. Tap
+            a tile.
+          </p>
         </div>
       </header>
 
-      {ISLANDS.map((island) => (
-        <section key={island} className="flex flex-col gap-2">
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-muted">{island}</h2>
-          <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
-            {PROVINCES.filter((p) => p.island === island).map((p) => {
-              const on = lit.has(p.id);
-              return (
-                <button
-                  key={p.id}
-                  type="button"
-                  disabled={!on}
-                  onClick={() => setOpen(p)}
-                  className="glass flex min-h-24 flex-col items-center justify-center gap-1 p-2 text-center cursor-pointer disabled:cursor-default"
-                  aria-label={on ? `${p.name}, found` : 'Not found yet'}
-                >
-                  <HexTile lit={on} size={36} />
-                  <span className={`text-xs leading-tight ${on ? 'font-semibold' : 'text-muted'}`}>
-                    {on ? p.name : '???'}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </section>
-      ))}
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Show">
+        {[null, ...ISLAND_GROUPS].map((f) => {
+          const active = focus === f;
+          const pool = f ? PROVINCES.filter((p) => p.island === f) : PROVINCES;
+          const n = pool.filter((p) => lit.has(p.id)).length;
+          return (
+            <button
+              key={f ?? 'all'}
+              type="button"
+              aria-pressed={active}
+              onClick={() => setFocus(f)}
+              className={`h-10 cursor-pointer rounded-pill px-3.5 text-sm font-semibold transition-colors ${
+                active ? 'bg-primary text-ink' : 'bg-glass-strong text-muted hover:text-text'
+              }`}
+            >
+              {f ?? 'All'}{' '}
+              <span className="tabular opacity-80">
+                {n}/{pool.length}
+              </span>
+            </button>
+          );
+        })}
+      </div>
 
-      <AnimatePresence>
-        {open && (
+      <GlassCard className="p-3">
+        <HexMap
+          provinces={PROVINCES}
+          lit={lit}
+          selected={selected?.id ?? null}
+          focus={focus}
+          onSelect={(p) => setSelected((cur) => (cur?.id === p.id ? null : p))}
+        />
+      </GlassCard>
+
+      <AnimatePresence mode="wait">
+        {selected && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-40 grid place-items-center bg-scrim px-4"
-            onClick={() => setOpen(null)}
-            role="dialog"
-            aria-modal="true"
-            aria-label={open.name}
+            key={selected.id}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 10 }}
+            transition={{ duration: 0.18 }}
+            aria-live="polite"
           >
-            <GlassCard className="flex w-full max-w-sm flex-col gap-2 bg-bg-2 p-5">
+            <GlassCard className="flex flex-col gap-2 p-4">
               <div className="flex items-center gap-3">
-                <HexTile lit size={44} />
-                <div>
-                  <p className="font-display text-xl font-extrabold">{open.name}</p>
-                  <p className="text-sm text-muted">{open.region}</p>
+                {on ? <HexTile lit size={44} /> : <HelpCircle size={40} className="text-muted" aria-hidden />}
+                <div className="min-w-0">
+                  <p className="font-display text-xl font-extrabold">{on ? selected.name : 'Not found yet'}</p>
+                  <p className="text-sm text-muted">
+                    {selected.region} · {selected.island}
+                  </p>
                 </div>
+                {stat && (
+                  <p className="ml-auto shrink-0 text-right text-xs text-muted tabular">
+                    {stat.correct}/{stat.seen}
+                    <br />
+                    correct
+                  </p>
+                )}
               </div>
-              <p className="leading-relaxed">{open.fact}</p>
-              <button
-                type="button"
-                autoFocus
-                className="mt-2 h-11 rounded-button bg-glass-strong font-semibold cursor-pointer"
-              >
-                Close
-              </button>
+              {on ? (
+                <>
+                  <p className="leading-relaxed">{selected.fact}</p>
+                  <ul className="flex flex-col gap-1 border-t border-glass-border pt-2 text-sm text-muted">
+                    {selected.clues.map((c) => (
+                      <li key={c}>• {c}</li>
+                    ))}
+                  </ul>
+                </>
+              ) : (
+                <p className="text-sm text-muted">Guess this province correctly in any mode to light it up.</p>
+              )}
             </GlassCard>
           </motion.div>
         )}

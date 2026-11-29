@@ -2,7 +2,7 @@
 
 *“Where’s that?”* — a fast, beautiful Philippine geography guessing game. Read the clues, name the province, beat the clock.
 
-**Status: v0.2 (Phase 2).** All 82 provinces, Easy and Hard modes, sound effects and music, local saving.
+**Status: v0.4 (Phases 1–4).** 82 provinces; Classic, Daily ’Yarn, Region Run and Speed ’Yarn; Easy and Hard; hex tile map; stats; sound and music. Next: Phase 5 (Filipino language, offline install, share image).
 
 ## Play locally
 
@@ -15,7 +15,16 @@ Then open the URL it prints. `npm test` runs the scoring and game-flow tests; `n
 
 ## How to play
 
-Each round has 10 provinces. You get one clue at a time, and 20 seconds per clue.
+| Mode | How it works | Unlock |
+|---|---|---|
+| Classic | 10 random provinces, 3 clues each, 20 s per clue | Start |
+| Daily ’Yarn | Same 5 provinces for everyone today, one try, streak counter, shareable result | Start |
+| Region Run | Clear every province in a region or island group | After 3 Classic games |
+| Speed ’Yarn | 60 seconds, one clue each, as many as you can | After 10 correct answers |
+
+Easy gives four choices; Hard makes you type the province (with autocomplete).
+
+Scoring in Classic, Daily and Region Run:
 
 | | |
 |---|---|

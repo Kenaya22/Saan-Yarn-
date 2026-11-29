@@ -107,7 +107,7 @@ export function Settings() {
       </GlassCard>
       <div className="flex flex-col items-center gap-1 pt-4 text-center text-sm text-muted">
         <Logo size="sm" />
-        <p>v0.2 · Filipino language and more modes are on the way.</p>
+        <p>v0.4 · Filipino language and offline install are next.</p>
       </div>
     </div>
   );

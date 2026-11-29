@@ -1,10 +1,11 @@
 import { useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Eye, Pause, Play, X } from 'lucide-react';
+import { ArrowRight, Check, Eye, Pause, Play, X } from 'lucide-react';
 import { useGame } from '../store/useGame';
 import { useProgress } from '../store/useProgress';
 import { PROVINCE_BY_ID } from '../game/provinces';
-import { comboMultiplier, revealCost } from '../game/scoring';
+import { CLUE_MS, comboMultiplier, revealCost } from '../game/scoring';
+import { MODES, SPEED_CLUE, SPEED_MS } from '../game/modes';
 import { TimerRing } from '../components/TimerRing';
 import { ChoiceButton, type ChoiceState } from '../components/ChoiceButton';
 import { GlassCard } from '../components/GlassCard';
@@ -86,16 +87,29 @@ export function Question() {
   };
 
   const nextMult = comboMultiplier(g.streak + 1);
+  const speed = g.mode === 'speed';
+  const firstClue = speed ? SPEED_CLUE : 0;
+  const speedCorrect = g.results.filter((r) => r.correct).length;
+  const modeLabel = g.mode === 'region' ? (g.region ?? 'Region Run') : MODES[g.mode].name;
 
   return (
     <div className="relative mx-auto flex min-h-dvh w-full max-w-xl flex-col gap-4 px-4 pb-6 pt-4">
       {/* Top bar */}
       <header className="flex items-center gap-3">
-        <div className="text-sm text-muted">
-          Question{' '}
-          <span className="font-semibold text-text tabular">
-            {g.index + 1}/{g.questions.length}
-          </span>
+        <div className="min-w-0 text-sm text-muted">
+          <p className="truncate text-xs font-semibold uppercase tracking-wider text-primary">{modeLabel}</p>
+          {speed ? (
+            <p>
+              Correct <span className="font-semibold text-text tabular">{speedCorrect}</span>
+            </p>
+          ) : (
+            <p>
+              Question{' '}
+              <span className="font-semibold text-text tabular">
+                {g.index + 1}/{g.questions.length}
+              </span>
+            </p>
+          )}
         </div>
         <div className="ml-auto flex items-center gap-2">
           {g.streak > 0 && (
@@ -126,34 +140,56 @@ export function Question() {
 
       {/* Prompt + timer */}
       <div className="flex items-center gap-4">
-        <TimerRing elapsedMs={done ? 0 : g.elapsedMs} />
+        <TimerRing elapsedMs={done ? 0 : g.elapsedMs} totalMs={speed ? SPEED_MS : CLUE_MS} />
         <div>
           <p className="font-display text-2xl font-extrabold leading-tight sm:text-3xl">
             Saan <span className="text-accent">’</span>yarn
             <span className="text-accent">?</span>
           </p>
           <p className="text-sm text-muted">
-            Where’s that? · Clue {g.clueIndex + 1} of 3 · {g.difficulty === 'hard' ? 'Hard' : 'Easy'}
+            Where’s that? · {speed ? 'One clue' : `Clue ${g.clueIndex + 1} of 3`} ·{' '}
+            {g.difficulty === 'hard' ? 'Hard' : 'Easy'}
           </p>
         </div>
       </div>
 
       {/* Clue stack */}
-      <ol className="flex flex-col gap-2.5" aria-live="polite">
+      <ol className="relative flex flex-col gap-2.5" aria-live="polite">
         <AnimatePresence initial={false}>
-          {q.province.clues.slice(0, g.clueIndex + 1).map((clue, i) => (
+          {q.province.clues.slice(firstClue, g.clueIndex + 1).map((clue, j) => {
+            const i = j + firstClue;
+            return (
+              <motion.li
+                key={`${g.index}-${i}`}
+                initial={{ opacity: 0, y: 40 }}
+                animate={{ opacity: i === g.clueIndex ? 1 : 0.7, y: 0 }}
+                transition={{ type: 'spring', stiffness: 380, damping: 28 }}
+              >
+                <GlassCard className="flex gap-3 px-4 py-3.5">
+                  <span className="mt-0.5 text-xs font-bold uppercase tracking-wider text-primary">{i + 1}</span>
+                  <span className="font-display text-lg font-semibold leading-snug sm:text-xl">{clue}</span>
+                </GlassCard>
+              </motion.li>
+            );
+          })}
+        </AnimatePresence>
+        {/* Speed mode: quick right/wrong flash instead of a feedback sheet */}
+        <AnimatePresence>
+          {speed && g.flash && (
             <motion.li
-              key={`${g.index}-${i}`}
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: i === g.clueIndex ? 1 : 0.7, y: 0 }}
-              transition={{ type: 'spring', stiffness: 380, damping: 28 }}
+              key={g.flash.n}
+              initial={{ opacity: 1, y: 0 }}
+              animate={{ opacity: 0, y: -24 }}
+              transition={{ duration: 0.9, ease: 'easeOut' }}
+              className={`pointer-events-none absolute -top-2 right-0 inline-flex items-center gap-1 rounded-pill px-3 py-1 text-sm font-bold text-ink ${
+                g.flash.correct ? 'bg-success' : 'bg-danger'
+              }`}
+              aria-hidden
             >
-              <GlassCard className="flex gap-3 px-4 py-3.5">
-                <span className="mt-0.5 text-xs font-bold uppercase tracking-wider text-primary">{i + 1}</span>
-                <span className="font-display text-lg font-semibold leading-snug sm:text-xl">{clue}</span>
-              </GlassCard>
+              {g.flash.correct ? <Check size={16} /> : <X size={16} />}
+              {g.flash.correct ? 'Tama!' : g.flash.answer}
             </motion.li>
-          ))}
+          )}
         </AnimatePresence>
       </ol>
 
@@ -183,7 +219,7 @@ export function Question() {
         </div>
       )}
 
-      {!done && (
+      {!done && !speed && (
         <button
           type="button"
           onClick={g.reveal}
@@ -265,7 +301,7 @@ export function Question() {
                 <Play size={20} /> Resume
               </PrimaryButton>
               <PrimaryButton variant="ghost" onClick={g.quit}>
-                <X size={20} /> Quit round
+                <X size={20} /> {g.mode === 'daily' ? 'End daily (uses today’s try)' : 'Quit round'}
               </PrimaryButton>
             </GlassCard>
           </motion.div>

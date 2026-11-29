@@ -12,6 +12,11 @@ describe('province data', () => {
       expect(p.fact.length).toBeGreaterThan(10);
     }
   });
+
+  it('never repeats a clue across provinces', () => {
+    const all = PROVINCES.flatMap((p) => p.clues);
+    expect(new Set(all).size).toBe(all.length);
+  });
 });
 
 describe('buildRound', () => {
@@ -32,5 +37,31 @@ describe('buildRound', () => {
     const a = buildRound(PROVINCES, mulberry32(42), 10);
     const b = buildRound(PROVINCES, mulberry32(42), 10);
     expect(a).toEqual(b);
+  });
+});
+
+describe('share grid', async () => {
+  const { emojiGrid, dailyShareText } = await import('./share');
+  it('maps clue used to colors', () => {
+    expect(
+      emojiGrid([
+        { provinceId: 'a', correct: true, clueIndex: 0, points: 1 },
+        { provinceId: 'b', correct: true, clueIndex: 1, points: 1 },
+        { provinceId: 'c', correct: true, clueIndex: 2, points: 1 },
+        { provinceId: 'd', correct: false, clueIndex: 2, points: 0 },
+      ]),
+    ).toBe('🟩🟨🟧⬛');
+    const t = dailyShareText({
+      date: '2026-11-28',
+      grid: '🟩',
+      correct: 1,
+      total: 5,
+      score: 1234,
+      streak: 3,
+      url: 'u',
+    });
+    expect(t).toContain('Nov 28, 2026');
+    expect(t).toContain('1,234 pts');
+    expect(t).toContain('3-day streak');
   });
 });

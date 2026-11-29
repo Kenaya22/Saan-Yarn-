@@ -1,12 +1,20 @@
-import { CLUE_MS, secondsLeft } from '../game/scoring';
+import { CLUE_MS } from '../game/scoring';
 
 const R = 26;
 const C = 2 * Math.PI * R;
 
 /** Circular timer that drains clockwise; turns coral under 5 seconds. */
-export function TimerRing({ elapsedMs, size = 72 }: { elapsedMs: number; size?: number }) {
-  const left = secondsLeft(elapsedMs);
-  const frac = Math.max(0, 1 - elapsedMs / CLUE_MS);
+export function TimerRing({
+  elapsedMs,
+  totalMs = CLUE_MS,
+  size = 72,
+}: {
+  elapsedMs: number;
+  totalMs?: number;
+  size?: number;
+}) {
+  const left = Math.max(0, Math.ceil((totalMs - elapsedMs) / 1000));
+  const frac = Math.max(0, 1 - elapsedMs / totalMs);
   const warn = left <= 5;
   return (
     <div

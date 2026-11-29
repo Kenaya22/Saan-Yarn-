@@ -1,9 +1,10 @@
 import { create } from 'zustand';
-import type { ClueIndex, Difficulty, Question, QuestionResult } from '../game/types';
-import { buildRound } from '../game/engine';
-import { CLUE_MS, QUESTIONS_PER_ROUND, perfectBonus, questionPoints, secondsLeft } from '../game/scoring';
+import type { ClueIndex, Difficulty, GameMode, Question, QuestionResult } from '../game/types';
+import { CLUE_MS, perfectBonus, questionPoints, secondsLeft } from '../game/scoring';
+import { SPEED_CLUE, SPEED_MS, buildQuestions, speedPoints } from '../game/modes';
 import { PROVINCES } from '../game/provinces';
-import { useProgress } from './useProgress';
+import { todayKey } from '../game/daily';
+import { useProgress, type RoundSummary } from './useProgress';
 
 export type GamePhase = 'idle' | 'playing' | 'feedback' | 'results';
 
@@ -14,18 +15,32 @@ export interface Feedback {
   timedOut: boolean;
 }
 
+export interface StartOpts {
+  mode?: GameMode;
+  difficulty?: Difficulty;
+  region?: string;
+  date?: string;
+  rng?: () => number;
+}
+
 interface GameState {
   phase: GamePhase;
+  mode: GameMode;
   difficulty: Difficulty;
+  region: string | null;
+  date: string | null;
   paused: boolean;
   questions: Question[];
   index: number;
   clueIndex: ClueIndex;
+  /** Time on the current clue (or, in Speed mode, the whole round). */
   elapsedMs: number;
   /** Wrong choices already picked on the current question. */
   ruledOut: string[];
-  /** Id of the most recent wrong pick (drives the shake animation). */
+  /** Most recent wrong pick (drives the shake animation). */
   wrongPick: { id: string; n: number } | null;
+  /** Speed mode: quick flash after each answer instead of a feedback sheet. */
+  flash: { correct: boolean; n: number; answer: string } | null;
   score: number;
   streak: number;
   bestCombo: number;
@@ -33,11 +48,11 @@ interface GameState {
   feedback: Feedback | null;
   bonus: number;
   /** Filled in when the round ends and progress is saved. */
-  summary: { newBest: boolean; newlyLit: string[] } | null;
+  summary: RoundSummary | null;
 }
 
 interface GameActions {
-  start: (difficulty?: Difficulty, rng?: () => number) => void;
+  start: (opts?: StartOpts) => void;
   tick: (dtMs: number) => void;
   pick: (provinceId: string) => void;
   reveal: () => void;
@@ -48,7 +63,10 @@ interface GameActions {
 
 const idle: GameState = {
   phase: 'idle',
+  mode: 'classic',
   difficulty: 'easy',
+  region: null,
+  date: null,
   paused: false,
   questions: [],
   index: 0,
@@ -56,6 +74,7 @@ const idle: GameState = {
   elapsedMs: 0,
   ruledOut: [],
   wrongPick: null,
+  flash: null,
   score: 0,
   streak: 0,
   bestCombo: 0,
@@ -67,6 +86,23 @@ const idle: GameState = {
 
 export const useGame = create<GameState & GameActions>()((set, get) => {
   type S = GameState & GameActions;
+
+  /** Saves the round and shows results. */
+  const finish = (s: S, results: QuestionResult[], score: number, bestCombo: number) => {
+    const correct = results.filter((r) => r.correct).length;
+    const bonus = s.mode === 'classic' ? perfectBonus(correct, s.questions.length) : 0;
+    const total = score + bonus;
+    const summary = useProgress.getState().recordRound({
+      mode: s.mode,
+      difficulty: s.difficulty,
+      score: total,
+      results,
+      bestCombo,
+      date: s.date ?? undefined,
+      region: s.region ?? undefined,
+    });
+    set({ phase: 'results', bonus, score: total, results, bestCombo, feedback: null, flash: null, summary });
+  };
 
   /** State change that ends the current question as a miss. */
   const missPatch = (s: S, timedOut: boolean): Partial<GameState> => {
@@ -83,16 +119,54 @@ export const useGame = create<GameState & GameActions>()((set, get) => {
   const advancePatch = (s: S, timedOut: boolean): Partial<GameState> =>
     s.clueIndex < 2 ? { clueIndex: (s.clueIndex + 1) as ClueIndex, elapsedMs: 0 } : missPatch(s, timedOut);
 
+  /** Speed mode: score the answer and jump straight to the next question. */
+  const speedAnswer = (s: S, provinceId: string) => {
+    const q = s.questions[s.index];
+    const correct = provinceId === q.province.id;
+    const streak = correct ? s.streak + 1 : 0;
+    const points = correct ? speedPoints(streak) : 0;
+    const results = [...s.results, { provinceId: q.province.id, correct, clueIndex: SPEED_CLUE as ClueIndex, points }];
+    const index = (s.index + 1) % s.questions.length;
+    set({
+      index,
+      score: s.score + points,
+      streak,
+      bestCombo: Math.max(s.bestCombo, streak),
+      results,
+      ruledOut: [],
+      wrongPick: correct ? s.wrongPick : { id: provinceId, n: (s.wrongPick?.n ?? 0) + 1 },
+      flash: { correct, n: (s.flash?.n ?? 0) + 1, answer: q.province.name },
+    });
+  };
+
   return {
     ...idle,
 
-    start: (difficulty = get().difficulty, rng = Math.random) =>
-      set({ ...idle, difficulty, phase: 'playing', questions: buildRound(PROVINCES, rng, QUESTIONS_PER_ROUND) }),
+    start: ({ mode = 'classic', difficulty = get().difficulty, region, date, rng = Math.random } = {}) => {
+      const day = mode === 'daily' ? (date ?? todayKey()) : null;
+      set({
+        ...idle,
+        mode,
+        difficulty,
+        region: region ?? null,
+        date: day,
+        phase: 'playing',
+        clueIndex: mode === 'speed' ? (SPEED_CLUE as ClueIndex) : 0,
+        questions: buildQuestions({ mode, pool: PROVINCES, rng, date: day ?? undefined, region }),
+      });
+    },
 
     tick: (dtMs) => {
       const s = get();
       if (s.phase !== 'playing' || s.paused) return;
       const elapsedMs = s.elapsedMs + dtMs;
+      if (s.mode === 'speed') {
+        if (elapsedMs >= SPEED_MS) {
+          set({ elapsedMs: SPEED_MS });
+          finish(get(), s.results, s.score, s.bestCombo);
+        } else set({ elapsedMs });
+        return;
+      }
       if (elapsedMs >= CLUE_MS) set(advancePatch(s, true));
       else set({ elapsedMs });
     },
@@ -100,6 +174,7 @@ export const useGame = create<GameState & GameActions>()((set, get) => {
     pick: (provinceId) => {
       const s = get();
       if (s.phase !== 'playing' || s.paused || s.ruledOut.includes(provinceId)) return;
+      if (s.mode === 'speed') return speedAnswer(s, provinceId);
       const q = s.questions[s.index];
       if (provinceId === q.province.id) {
         const streak = s.streak + 1;
@@ -124,7 +199,7 @@ export const useGame = create<GameState & GameActions>()((set, get) => {
 
     reveal: () => {
       const s = get();
-      if (s.phase !== 'playing' || s.paused || s.clueIndex >= 2) return;
+      if (s.phase !== 'playing' || s.paused || s.clueIndex >= 2 || s.mode === 'speed') return;
       set({ clueIndex: (s.clueIndex + 1) as ClueIndex, elapsedMs: 0 });
     },
 
@@ -142,18 +217,7 @@ export const useGame = create<GameState & GameActions>()((set, get) => {
           feedback: null,
         });
       } else {
-        const correct = s.results.filter((r) => r.correct).length;
-        const bonus = perfectBonus(correct, s.questions.length);
-        const score = s.score + bonus;
-        const summary = useProgress.getState().recordRound({
-          key: `classic:${s.difficulty}`,
-          score,
-          correct,
-          answered: s.results.length,
-          bestCombo: s.bestCombo,
-          lit: s.results.filter((r) => r.correct).map((r) => r.provinceId),
-        });
-        set({ phase: 'results', bonus, score, feedback: null, summary });
+        finish(s, s.results, s.score, s.bestCombo);
       }
     },
 
@@ -161,6 +225,13 @@ export const useGame = create<GameState & GameActions>()((set, get) => {
       if (get().phase === 'playing') set({ paused });
     },
 
-    quit: () => set({ ...idle }),
+    quit: () => {
+      const s = get();
+      // Daily is one attempt: quitting early still uses it up.
+      if (s.mode === 'daily' && (s.phase === 'playing' || s.phase === 'feedback')) {
+        return finish(s, s.results, s.score, s.bestCombo);
+      }
+      set({ ...idle, difficulty: get().difficulty });
+    },
   };
 });

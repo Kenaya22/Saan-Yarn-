@@ -29,3 +29,5 @@ export interface QuestionResult {
 }
 
 export type Difficulty = 'easy' | 'hard';
+
+export type GameMode = 'classic' | 'daily' | 'region' | 'speed';

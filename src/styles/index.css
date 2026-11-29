@@ -92,3 +92,15 @@ body {
     animation: none;
   }
 }
+
+/* Lit map tiles breathe softly. */
+.hex-lit {
+  animation: hex-pulse 3.2s ease-in-out infinite;
+}
+@keyframes hex-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.78; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hex-lit { animation: none; }
+}
